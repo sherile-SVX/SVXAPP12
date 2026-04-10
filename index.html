@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SVX · SVX</title>
+<script>
+// go() defined in <head> so nav onclick works before body script loads
+function go(name,btn){
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on');});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on');});
+  var el=document.getElementById('s-'+name);
+  if(el) el.classList.add('on');
+  if(btn) btn.classList.add('on');
+}
+function setTab(btn,id){
+  document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on');});
+  btn.classList.add('on');
+  document.querySelectorAll('.tab-c').forEach(function(t){t.classList.remove('on');});
+  var el=document.getElementById(id);
+  if(el) el.classList.add('on');
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C8860A;--gold-bright:#F0B429;--gold-pale:#FDF6E3;
+  --gold-warm:#E8A020;--gold-deep:#5C3A00;--gold-mid:#D4920A;
+  --gold-border:#E8C870;--bg:#0D0A04;--bg2:#14100A;--bg3:#1C1610;
+  --bg4:#241D12;--bg5:#2E2518;--text:#F5EDD8;--text2:#C4B48A;
+  --text3:#8A7A58;--border:rgba(200,134,10,0.2);--border2:rgba(200,134,10,0.38);
+  --radius:12px;--radius-sm:8px;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(200,134,10,0.09) 0%,transparent 60%);pointer-events:none}
+body::after{content:'';position:fixed;inset:0;z-index:0;background-image:radial-gradient(circle 1px at 8% 6%,rgba(240,180,41,0.55) 0%,transparent 1px),radial-gradient(circle 1px at 76% 12%,rgba(240,180,41,0.4) 0%,transparent 1px),radial-gradient(circle 1px at 32% 20%,rgba(240,180,41,0.45) 0%,transparent 1px),radial-gradient(circle 1px at 92% 28%,rgba(240,180,41,0.3) 0%,transparent 1px),radial-gradient(circle 1px at 52% 4%,rgba(240,180,41,0.5) 0%,transparent 1px),radial-gradient(circle 1px at 18% 38%,rgba(240,180,41,0.2) 0%,transparent 1px),radial-gradient(circle 1px at 65% 35%,rgba(240,180,41,0.35) 0%,transparent 1px),radial-gradient(circle 1.5px at 2% 88%,rgba(240,180,41,0.32) 0%,transparent 1.5px),radial-gradient(circle 1px at 72% 82%,rgba(240,180,41,0.28) 0%,transparent 1px);pointer-events:none}
+
+.app{position:relative;z-index:1;max-width:500px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:30px}
+.header{text-align:center;padding:22px 20px 14px;border-bottom:0.5px solid var(--border)}
+.sun-svg{animation:pulse 4s ease-in-out infinite;display:block;margin:0 auto 6px}
+@keyframes pulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.brand{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold-bright);letter-spacing:8px}
+.tagline{font-size:9px;color:var(--text3);letter-spacing:4px;margin-top:2px;text-transform:uppercase}
+.today-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(200,134,10,0.1);border:0.5px solid var(--border2);border-radius:20px;padding:3px 11px;font-size:9px;color:var(--text2);letter-spacing:0.5px;margin-top:7px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--gold-bright);animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hdr-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.sovereign-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(200,134,10,.2);border:0.5px solid var(--gold-border);border-radius:20px;padding:3px 10px;font-size:9px;color:var(--gold-bright);letter-spacing:1px;text-transform:uppercase}
+.upgrade-hdr-btn{font-size:9px;color:var(--gold);background:none;border:0.5px solid var(--border2);border-radius:20px;padding:3px 10px;cursor:pointer;letter-spacing:.5px;font-family:'Outfit',sans-serif}
+
+.nav{display:flex;background:var(--bg2);border-bottom:0.5px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex:none;padding:10px 12px;font-size:10px;font-weight:400;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--text3);white-space:nowrap;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif;transition:color .2s}
+.nb.on{color:var(--gold-bright);border-bottom-color:var(--gold-warm)}
+
+.scr{display:none;padding:16px;flex:1;animation:fadeIn .3s ease}
+.scr.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.gold-card{background:linear-gradient(135deg,var(--bg3) 0%,var(--bg4) 100%);border-color:var(--gold-border);position:relative;overflow:hidden}
+.gold-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-border),transparent)}
+.ct{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.cb{font-size:13px;color:var(--text2);line-height:1.7}
+.ch{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--gold-bright);margin-bottom:5px;font-style:italic}
+.sh{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--text2);margin:16px 0 9px;font-style:italic;letter-spacing:.5px}
+.divider{height:0.5px;background:var(--border);margin:14px 0}
+.evol-tag{display:inline-block;background:rgba(200,134,10,.1);border:0.5px solid var(--border2);border-radius:4px;padding:4px 10px;font-size:10px;color:var(--gold);letter-spacing:.5px;margin-top:9px;font-style:italic}
+
+.il{font-size:11px;color:var(--text3);display:block;margin-bottom:4px;letter-spacing:.3px}
+.ig{margin-bottom:11px}
+.ir{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select,textarea{width:100%;padding:9px 12px;font-size:13px;background:var(--bg4);color:var(--text);border:0.5px solid var(--border2);border-radius:var(--radius-sm);font-family:'Outfit',sans-serif;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-warm)}
+select option{background:var(--bg4);color:var(--text)}
+.cta{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:13px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;font-family:'Outfit',sans-serif;transition:opacity .2s;margin-top:4px}
+.cta:hover{opacity:.9}
+.cta:disabled{opacity:.5;cursor:not-allowed}
+.edit-btn{font-size:10px;color:var(--gold);background:none;border:0.5px solid var(--border2);border-radius:20px;padding:4px 10px;cursor:pointer;font-family:'Outfit',sans-serif}
+
+.geo-wrap{position:relative}
+.geo-list{position:absolute;top:100%;left:0;right:0;background:var(--bg4);border:0.5px solid var(--border2);border-radius:var(--radius-sm);z-index:20;max-height:180px;overflow-y:auto;display:none}
+.geo-list.show{display:block}
+.geo-item{padding:9px 12px;font-size:12px;color:var(--text2);cursor:pointer;border-bottom:0.5px solid var(--border)}
+.geo-item:last-child{border-bottom:none}
+.geo-item:hover{background:rgba(200,134,10,.1);color:var(--text)}
+
+.calc-state{text-align:center;padding:40px 16px}
+.calc-spinner{width:44px;height:44px;border:2px solid var(--border);border-top-color:var(--gold-bright);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.calc-msg{font-size:13px;color:var(--text2);font-style:italic}
+.err-box{background:rgba(139,26,26,0.15);border:0.5px solid rgba(139,26,26,0.4);border-radius:var(--radius-sm);padding:12px 14px;font-size:12px;color:#F5A0A0;line-height:1.55;margin-top:10px}
+
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pc{background:var(--bg4);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 13px}
+.pc:hover{border-color:var(--border2)}
+.psym{font-size:20px;margin-bottom:3px}
+.ptitle{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase}
+.pval{font-size:13px;font-weight:500;color:var(--text);margin:3px 0;line-height:1.3}
+.pdeg{font-size:10px;color:var(--gold)}
+.pmean{font-size:11px;color:var(--text3);line-height:1.45;margin-top:3px}
+.retro{font-size:9px;color:#F5A0A0;background:rgba(139,26,26,.2);border-radius:3px;padding:1px 5px;margin-left:4px}
+
+.h-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:0.5px solid var(--border);font-size:13px}
+.h-row:last-child{border-bottom:none}
+.h-sym{font-size:15px;width:22px}
+.h-name{font-weight:400;color:var(--text);flex:1}
+.h-sign{color:var(--text3);font-size:12px;margin-right:8px}
+.h-badge{font-size:9px;background:rgba(200,134,10,.12);color:var(--gold);padding:3px 8px;border-radius:10px;border:0.5px solid var(--border2);white-space:nowrap}
+
+.insight-block{border-left:2px solid var(--gold-warm);padding-left:13px;margin-bottom:16px}
+.ib-label{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.ib-title{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--text);font-style:italic;margin-bottom:5px;line-height:1.3}
+.ib-text{font-size:12px;color:var(--text2);line-height:1.7}
+
+.pills{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}
+.pill{padding:5px 12px;font-size:10px;border:0.5px solid var(--border);border-radius:20px;cursor:pointer;color:var(--text3);background:none;font-family:'Outfit',sans-serif;transition:all .2s}
+.pill.on{background:rgba(200,134,10,.1);border-color:var(--gold-border);color:var(--gold-bright)}
+.tab-c{display:none}
+.tab-c.on{display:block}
+
+.phase-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.phase-row:last-child{border-bottom:none}
+.pi{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:var(--bg4)}
+.pi.now{border-color:var(--gold-warm);background:rgba(200,134,10,.1);box-shadow:0 0 8px rgba(200,134,10,.2)}
+.pi.peak{border-color:var(--gold-bright);background:rgba(200,134,10,.15);box-shadow:0 0 12px rgba(240,180,41,.3)}
+.sky-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:12px}
+.sky-row:last-child{border-bottom:none}
+.sky-lbl{color:var(--text3)}
+.sky-val{color:var(--text2);text-align:right;max-width:65%}
+.sky-acc{color:var(--gold)}
+
+.al{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:0.5px solid var(--border)}
+.al:last-child{border-bottom:none}
+.adot{width:7px;height:7px;border-radius:50%;background:var(--gold-warm);margin-top:5px;flex-shrink:0}
+.adot.low{background:var(--border);box-shadow:none}
+.adot.peak{background:var(--gold-bright);animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 5px rgba(240,180,41,.4)}50%{box-shadow:0 0 12px rgba(240,180,41,.8)}}
+.atitle{font-size:13px;color:var(--text)}
+.atitle.low{color:var(--text3)}
+.adesc{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.5}
+.lbadge{display:inline-flex;gap:4px;background:rgba(200,134,10,.12);color:var(--gold);font-size:9px;font-weight:500;padding:3px 8px;border-radius:20px;border:0.5px solid var(--border2);margin-top:5px}
+.lbadge.peak{background:rgba(240,180,41,.18);border-color:var(--gold-bright);color:var(--gold-bright)}
+.lbadge.dim{background:transparent;color:var(--text3);border-color:var(--border)}
+
+.freq-c{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--bg4);border-radius:var(--radius-sm);border:0.5px solid var(--border);margin-bottom:8px;cursor:pointer;transition:border-color .2s}
+.freq-c:hover,.freq-c.playing{border-color:var(--gold-warm)}
+.freq-c.playing{background:rgba(200,134,10,.06)}
+.play-btn{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tri{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:9px solid var(--gold-deep);margin-left:2px}
+.pause-icon{display:none;gap:2px}
+.pause-bar{width:3px;height:10px;background:var(--gold-deep);border-radius:1px}
+.freq-c.playing .tri{display:none}
+.freq-c.playing .pause-icon{display:flex}
+.fn{font-size:12px;color:var(--text)}
+.fhz{font-size:10px;color:var(--gold);margin:2px 0}
+.fd{font-size:11px;color:var(--text3)}
+.fstatus{font-size:10px;color:var(--gold-bright);font-weight:500;display:none}
+.freq-c.playing .fstatus{display:block}
+
+.ai-panel{background:var(--bg4);border:0.5px solid var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.ai-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ai-orb{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ai-title{font-size:13px;font-weight:500;color:var(--text)}
+.ai-sub{font-size:10px;color:var(--text3)}
+.prompt-area{width:100%;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;color:var(--text);font-family:'Outfit',sans-serif;resize:vertical;min-height:72px;line-height:1.5}
+.prompt-area:focus{outline:none;border-color:var(--gold-warm)}
+.presets{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.preset-btn{font-size:10px;padding:4px 10px;border:0.5px solid var(--border);border-radius:20px;background:none;color:var(--text3);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.preset-btn:hover{border-color:var(--border2);color:var(--text2)}
+.ai-btn{width:100%;padding:10px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:12px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif;margin-top:8px}
+.ai-btn:disabled{opacity:.5;cursor:not-allowed}
+.ai-out{display:none;margin-top:14px}
+.ai-out.on{display:block}
+.ai-resp{font-size:13px;color:var(--text2);line-height:1.75;white-space:pre-wrap}
+.ai-src{font-size:9px;color:var(--text3);margin-top:10px;font-style:italic;border-top:0.5px solid var(--border);padding-top:8px}
+.thinking{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);font-style:italic}
+.dots span{animation:df 1.2s ease-in-out infinite;display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin:0 2px;vertical-align:middle}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes df{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* PAYWALL */
+.gate-wrap{position:relative;border-radius:var(--radius);overflow:hidden;margin-bottom:12px}
+.gate-blur{filter:blur(3px);pointer-events:none;user-select:none;opacity:.6}
+.gate-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(to bottom,transparent 0%,rgba(13,10,4,0.9) 35%,rgba(13,10,4,0.98) 100%);z-index:5;text-align:center}
+.gate-icon{width:48px;height:48px;border-radius:50%;background:rgba(200,134,10,.15);border:1.5px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.gate-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--gold-bright);margin-bottom:6px}
+.gate-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:16px;max-width:260px}
+.gate-btn{padding:10px 24px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:12px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif}
+.gate-note{font-size:10px;color:var(--text3);margin-top:8px}
+
+/* show/hide by membership */
+.paid-only{display:none}
+.free-only{display:block}
+body.svx-paid .paid-only{display:block}
+body.svx-paid .free-only{display:none}
+
+/* MODAL */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
+.modal-back.hidden{display:none}
+.modal{background:var(--bg3);border:0.5px solid var(--gold-border);border-radius:var(--radius);max-width:380px;width:100%;overflow:hidden;position:relative;max-height:90vh;overflow-y:auto}
+.modal-hdr{padding:26px 24px 18px;text-align:center;border-bottom:0.5px solid var(--border)}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--gold-bright);letter-spacing:4px;margin-bottom:3px}
+.modal-sub{font-size:9px;color:var(--text3);letter-spacing:3px;text-transform:uppercase}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--text);margin:14px 0 4px;text-align:center}
+.modal-period{font-size:12px;color:var(--text3);text-align:center;margin-bottom:4px}
+.modal-trial{font-size:11px;color:var(--gold);text-align:center;margin-bottom:16px;font-style:italic}
+.modal-feats{padding:0 24px}
+.mf-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.mf-row:last-child{border-bottom:none}
+.mf-check{width:18px;height:18px;border-radius:50%;background:rgba(200,134,10,.15);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;color:var(--gold-bright)}
+.mf-name{font-size:13px;color:var(--text)}
+.mf-desc{font-size:11px;color:var(--text3);margin-top:1px;line-height:1.4}
+.modal-foot{padding:20px 24px 24px}
+.modal-cta{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:13px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;font-family:'Outfit',sans-serif;margin-bottom:10px}
+.modal-skip{width:100%;padding:10px;background:none;border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text3);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer}
+.modal-skip:hover{color:var(--text2)}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;font-family:'Outfit',sans-serif;line-height:1;padding:4px}
+.modal-guarantee{font-size:10px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.5}
+
+.upsell-card{border-color:var(--gold-border);background:linear-gradient(135deg,var(--bg3),var(--bg4))}
+.upsell-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.upsell-label{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.upsell-title{font-size:14px;color:var(--text);margin-bottom:3px}
+.upsell-desc{font-size:11px;color:var(--text3);line-height:1.5}
+.upsell-btn{flex-shrink:0;padding:8px 14px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:11px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;font-family:'Outfit',sans-serif}
+
+.note-box{background:rgba(200,134,10,.05);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;font-size:11px;color:var(--text3);line-height:1.6;margin-top:8px}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+.reading-block{background:linear-gradient(135deg,var(--bg3),var(--bg4));border:0.5px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px;position:relative;overflow:hidden}
+.reading-block::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-border),transparent)}
+.rb-label{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.rb-text{font-size:13px;color:var(--text2);line-height:1.75}
+.shadow-block{background:rgba(139,26,26,.1);border:0.5px solid rgba(200,80,80,.2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px;border-left:2px solid rgba(200,80,80,.4)}
+.sh-label{font-size:9px;color:#F0A0A0;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.sh-text{font-size:12px;color:#D4A0A0;line-height:1.65}
+.activation-block{background:rgba(200,134,10,.06);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px;border-left:2px solid var(--gold-warm)}
+.ac-label{font-size:9px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.ac-text{font-size:12px;color:var(--text2);line-height:1.65}
+.invitation-block{background:linear-gradient(135deg,rgba(200,134,10,.12),rgba(200,134,10,.06));border:0.5px solid var(--gold-border);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px;text-align:center}
+.inv-label{font-size:9px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.inv-text{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text);font-style:italic;line-height:1.5}
+.opt{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);padding:13px 15px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;gap:12px}
+.opt:hover{border-color:var(--border2)}
+.opt.sel{border-color:var(--gold-bright);background:rgba(200,134,10,.1)}
+.opt-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;margin-top:2px;transition:all .2s}
+.opt.sel .opt-dot{background:var(--gold-bright);border-color:var(--gold-bright)}
+.opt-title{font-size:13px;color:var(--text)}
+.back-btn{flex:none;padding:11px 18px;background:none;border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text3);font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif}
+.next-btn{flex:1;padding:11px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));color:var(--gold-deep);font-size:12px;font-weight:600;border:none;border-radius:var(--radius-sm);cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Outfit',sans-serif}
+.next-btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-outline{padding:11px;background:none;border:0.5px solid var(--border2);border-radius:var(--radius-sm);color:var(--text3);font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer}
+.btn-outline:hover{color:var(--text2)}
+</style>
+</head>
+<body>
+
+<!-- UPGRADE MODAL -->
+<div class="modal-back hidden" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hdr">
+      
+      <div class="modal-title">SVX</div>
+      <div class="modal-sub">Sovereign · Unlock your full blueprint</div>
+      <div class="modal-price">£14 <span style="font-size:16px;color:var(--text3)">/ month</span></div>
+      <div class="modal-period">Cancel any time · Instant access</div>
+      <div class="modal-trial">✦ First 7 days free ✦</div>
+    </div>
+    <div class="modal-feats">
+      <div class="mf-row"><div class="mf-check">✦</div><div><div class="mf-name">Full chart — all 10 sovereign placements</div><div class="mf-desc">Every planet, house, Part of Fortune decoded</div></div></div>
+      <div class="mf-row"><div class="mf-check">✦</div><div><div class="mf-name">Daily moon note personalised to your chart</div><div class="mf-desc">SVX reads today's sky against your actual placements every morning</div></div></div>
+      <div class="mf-row"><div class="mf-check">✦</div><div><div class="mf-name">Lucky day push alerts</div><div class="mf-desc">Get notified before a fortune window opens</div></div></div>
+      <div class="mf-row"><div class="mf-check">✦</div><div><div class="mf-name">7 healing frequency audio tracks</div><div class="mf-desc">Solfeggio frequencies curated to your Moon placement</div></div></div>
+      <div class="mf-row"><div class="mf-check">✦</div><div><div class="mf-name">Monthly purpose + wealth forecast</div><div class="mf-desc">AI-generated reading for the month ahead through your chart lens</div></div></div>
+      <div class="mf-row"><div class="mf-check">✦</div><div><div class="mf-name">Unlimited AI soul readings</div><div class="mf-desc">Ask SVX anything, every answer grounded in your real placements</div></div></div>
+    </div>
+    <div class="modal-foot">
+      <button class="modal-cta" onclick="startSubscription()">Begin My Sovereign Journey ✦</button>
+      <button class="modal-skip" onclick="closeModal()">Continue with free access</button>
+      <div class="modal-guarantee">✦ &nbsp;7 days free · cancel any time from your account&nbsp; ✦</div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- HEADER -->
+<header class="header">
+  <svg class="sun-svg" width="48" height="48" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="12" fill="#C8860A" opacity="0.25"/>
+    <circle cx="24" cy="24" r="9" fill="#D4920A"/>
+    <circle cx="24" cy="24" r="6" fill="#F0B429" opacity="0.9"/>
+    <line x1="24" y1="2" x2="24" y2="10" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="24" y1="38" x2="24" y2="46" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="2" y1="24" x2="10" y2="24" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="38" y1="24" x2="46" y2="24" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="7" y1="7" x2="13" y2="13" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="35" y1="35" x2="41" y2="41" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="41" y1="7" x2="35" y2="13" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="13" y1="35" x2="7" y2="41" stroke="#D4920A" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <div class="brand">SVX</div>
+  
+  <div class="tagline">Sovereign · X · Purpose · Legacy · Wealth</div>
+  <div class="hdr-row">
+    <div class="today-pill" id="live-date-pill"><span class="live-dot"></span><span id="live-date-text">Loading...</span></div>
+    <div class="paid-only sovereign-badge">✦ Sovereign</div>
+    
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb on" onclick="go('today',this)">Today</button>
+  <button class="nb" onclick="go('chart',this)">My Chart</button>
+  <button class="nb" onclick="go('code',this)">Purpose Code</button>
+  <button class="nb" onclick="go('wealth',this)">Wealth Code</button>
+  <button class="nb" onclick="go('lucky',this)">Fortune Calendar</button>
+</nav>
+
+<!-- TODAY -->
+<div id="s-today" class="scr on">
+  <div class="gold-card card">
+    <div class="ct" id="today-ct-date">Today · Loading...</div>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+      <div id="today-moon-emoji" style="font-size:46px;filter:drop-shadow(0 0 8px rgba(240,180,41,.3))">🌙</div>
+      <div>
+        <div id="today-moon-title" style="font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--text)">Loading...</div>
+        <div id="today-moon-detail" style="font-size:11px;color:var(--gold);margin:3px 0"></div>
+        <div id="today-moon-next" style="font-size:11px;color:var(--text3)"></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="cb" id="today-sky-reading"></div>
+    <div class="evol-tag" id="today-soul-invite"></div>
+  </div>
+
+  <!-- Level 1 Free Feature: Daily Personalised Note -->
+  <div class="card" id="daily-note-card">
+    <div class="ct">Daily note · personalised to your chart</div>
+    <div class="ch" style="font-size:18px">Your personal sky reading</div>
+    <div class="cb" id="daily-note-text" style="margin-bottom:12px">Every morning SVX reads today's sky against your actual placements — not generic content. Calculate your chart to activate your personalised daily note.</div>
+    <div id="daily-note-level1" style="display:none">
+      <div class="insight-block">
+        <div class="ib-label">Level 1 Insight · Free</div>
+        <div class="ib-title" id="l1-daily-title">Your daily sky signature</div>
+        <div class="ib-text" id="l1-daily-text">Today's sky activates specific areas of your chart. Your Sun sign shapes how you experience today's collective energies — with personal depth available when you go deeper.</div>
+      </div>
+      <div class="gate-wrap" style="margin-top:12px">
+        <div class="gate-overlay" style="position:relative;inset:auto;background:rgba(13,10,4,0.85);border-radius:var(--radius);padding:18px;text-align:center">
+          <div class="gate-icon" style="margin:0 auto 10px">✦</div>
+          <div class="gate-title">Deeper AI insight awaits</div>
+          <div class="gate-desc">Get your personalised daily reading — SVX reads today's sky against your exact placements: your Moon, Venus, Mars, rising and more.</div>
+          <button class="gate-btn" onclick="openModal()" style="margin-top:12px">Unlock Sovereign · £14/mo</button>
+          <div class="gate-note">Includes daily chart readings, lucky day alerts & full AI access</div>
+        </div>
+      </div>
+    </div>
+    <div id="daily-note-no-chart" style="display:block">
+      <button class="cta" style="width:auto;padding:10px 20px;font-size:11px;margin-top:8px" onclick="goChart()">Calculate My Chart →</button>
+    </div>
+  </div>
+
+  <!-- Level 1 Free Feature: Lucky Day Alerts -->
+  <div class="card" style="margin-bottom:12px">
+    <div class="ct">Lucky day alerts · fortune window preview</div>
+    <div class="ch" style="font-size:18px">Today's fortune signal</div>
+    <div class="cb" style="margin-bottom:12px">SVX reads the sky daily and flags your personal fortune windows — before the opportunity passes.</div>
+    <div id="lucky-alert-level1">
+      <div class="insight-block">
+        <div class="ib-label">Level 1 · Today's Sky Energy</div>
+        <div class="ib-title" id="l1-lucky-title">Moon in Capricorn — Waning Phase</div>
+        <div class="ib-text" id="l1-lucky-text">Waning moon energy favours completion, pruning and strategic review over new launches. Capricorn precision is available — use it to cut what's not working and sharpen what is. Moderate fortune energy today.</div>
+      </div>
+      <div class="gate-wrap" style="margin-top:12px">
+        <div class="gate-overlay" style="position:relative;inset:auto;background:rgba(13,10,4,0.85);border-radius:var(--radius);padding:18px;text-align:center">
+          <div class="gate-icon" style="margin:0 auto 10px">🌙</div>
+          <div class="gate-title">Personal lucky day alerts</div>
+          <div class="gate-desc">SVX sends you a morning alert the day a peak fortune window opens — calculated against your exact birth chart, not generic moon forecasts.</div>
+          <button class="gate-btn" onclick="openModal()" style="margin-top:12px">Unlock Sovereign · £14/mo</button>
+          <div class="gate-note">Push alerts · peak windows · personalised to your placements</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh" id="soul-therapy-heading">Soul Therapy Prompts · Moon in Capricorn</div>
+  <div class="card gold-card" id="soul-therapy-card">
+    <div class="ct">Today's inner weather · shadow &amp; soul work</div>
+    <div id="soul-therapy-content">
+      <div class="insight-block" style="margin-bottom:16px">
+        <div class="ib-label" id="soul-phase-label">Waning Gibbous · Release Phase</div>
+        <div class="ib-title" id="soul-moon-title">Moon in Capricorn — The Shadow of Ambition</div>
+        <div class="ib-text" id="soul-moon-body">Today you may notice a tightening — a voice that measures your worth by what you have or haven't yet built. Capricorn's shadow isn't laziness, it's the inner critic who keeps score. The soul work today is not to silence that voice but to witness it. What does it fear? What does it believe about your value? Let it speak, then ask: is this truth, or inheritance?</div>
+      </div>
+      <div style="height:0.5px;background:var(--border);margin:14px 0"></div>
+      <div class="ct" style="margin-bottom:10px">Jungian prompts for today</div>
+      <div id="soul-prompts-list"></div>
+      <div style="height:0.5px;background:var(--border);margin:14px 0"></div>
+      <div class="insight-block">
+        <div class="ib-label">Phase wisdom · <span id="soul-phase-name">Waning Gibbous</span></div>
+        <div class="ib-text" id="soul-phase-body">The waning moon asks you to release what the waxing cycle built. Something that once served you is ready to be composted. This is not failure — this is the intelligent pruning that makes space for the next becoming. What are you still carrying that has already completed its purpose?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh">What's moving in the sky right now</div>
+  <div class="card">
+    <div class="sky-row"><span class="sky-lbl">☀ Sun</span><span class="sky-val sky-acc">Aries · your identity is being reforged</span></div>
+    <div class="sky-row"><span class="sky-lbl">🌙 Moon</span><span class="sky-val sky-acc">Capricorn 9° · time to measure, not dream</span></div>
+    <div class="sky-row"><span class="sky-lbl">♂ Mars</span><span class="sky-val sky-acc">Enters Aries today · raw sovereign power available</span></div>
+    <div class="sky-row"><span class="sky-lbl">♃ Jupiter</span><span class="sky-val">Cancer · your emotional world is expanding</span></div>
+    <div class="sky-row"><span class="sky-lbl">♄ Saturn</span><span class="sky-val">Aries · your fire is being tested for realness</span></div>
+    <div class="sky-row"><span class="sky-lbl">♇ Pluto</span><span class="sky-val">Aquarius · collective old skin is being shed</span></div>
+  </div>
+</div>
+
+<!-- CHART -->
+<div id="s-chart" class="scr">
+  <div id="chart-form">
+    <div class="gold-card card" style="text-align:center;padding:22px 18px">
+      <div style="font-size:30px;margin-bottom:8px">✦</div>
+      <div class="ch">Your birth details</div>
+      <div style="font-size:12px;color:var(--text3)">SVX calculates your chart directly — you never leave the app</div>
+    </div>
+    <div class="card">
+      <div class="ig"><label class="il">Your name (optional)</label><input type="text" id="inp-name" placeholder="e.g. Sofia"/></div>
+      <div class="ig"><label class="il">Date of birth</label><input type="date" id="inp-date" onchange="checkReady()"/></div>
+      <div class="ig">
+        <div class="ir">
+          <div><label class="il">Time of birth</label><input type="time" id="inp-time"/></div>
+          <div><label class="il">If time unknown</label>
+            <select id="inp-notime"><option value="known">I know my time</option><option value="noon">Use 12:00 noon</option><option value="sunrise">Use 6:00 am</option><option value="9pm">Use 9:00 pm</option><option value="10pm">Use 10:00 pm</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="ig">
+        <label class="il">City of birth — type to search</label>
+        <div class="geo-wrap">
+          <input type="text" id="inp-city" placeholder="Start typing your city..." autocomplete="off" oninput="geoSearch(this.value)" onclick="this.select()"/>
+          <div class="geo-list" id="geo-list"></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-top:4px">Select your city from the dropdown to lock in coordinates</div>
+      </div>
+      <div id="geo-confirm" style="display:none;font-size:11px;color:var(--gold);padding:6px 10px;background:rgba(200,134,10,.1);border-radius:var(--radius-sm);margin-bottom:10px;border:0.5px solid var(--border2)"></div>
+      <div class="ig">
+        <div class="ir">
+          <div><label class="il">House system</label>
+            <select id="inp-house">
+              <option value="whole-sign">Whole Sign</option>
+              <option value="placidus">Placidus</option>
+            </select>
+          </div>
+          <div id="tz-display" style="display:none"><label class="il">Timezone detected</label>
+            <div style="padding:9px 12px;font-size:12px;color:var(--gold);background:var(--bg4);border:0.5px solid var(--b2);border-radius:var(--rs)" id="tz-name">—</div>
+          </div>
+        </div>
+      </div>
+      <button class="cta" id="calc-btn" onclick="calculateChart()" disabled>Calculate My Chart ✦</button>
+      <div id="calc-err" class="err-box" style="display:none"></div>
+    </div>
+  </div>
+
+  <div id="chart-loading" style="display:none">
+    <div class="calc-state">
+      <div class="calc-spinner"></div>
+      <div class="calc-msg" id="calc-msg">Calculating your planetary positions...</div>
+    </div>
+  </div>
+
+  <div id="chart-result" style="display:none">
+    <div class="gold-card card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div class="ch" style="font-size:18px" id="result-title">Your soul map</div><div style="font-size:11px;color:var(--text3)" id="result-meta"></div></div>
+        <button class="edit-btn" onclick="resetChart()">Recalculate</button>
+      </div>
+    </div>
+    <div class="sh">The SVX placements</div>
+    <div class="pg" id="placements-grid"></div>
+    <div class="sh">Key house signatures</div>
+    <div class="card" id="houses-card"></div>
+    <div class="sh">Part of Fortune</div>
+    <div class="card" id="pof-card"></div>
+    
+  </div>
+</div>
+
+<!-- PURPOSE CODE -->
+<div id="s-code" class="scr">
+  <div class="gold-card card" style="padding:18px">
+    <div class="ct">Purpose Code · Your Soul's Intention</div>
+    <div class="ch" id="code-head">Your Sovereign Path</div>
+    <div class="cb" style="font-size:12px" id="code-intro">Answer five questions to reveal your SVX Purpose Code — your sovereign path signature.</div>
+  </div>
+  <div id="code-no-chart" class="card" style="text-align:center;padding:24px">
+    <div style="font-size:24px;margin-bottom:8px;opacity:.5">✦</div>
+    <div style="font-size:13px;color:var(--text3);margin-bottom:16px">SVX decodes your soul's intention from your unique cosmic blueprint — calculate your chart to unlock your purpose code.</div>
+    <button class="cta" style="width:auto;padding:10px 24px;font-size:11px" onclick="goChart()">Calculate My Chart →</button>
+  </div>
+  <div id="code-content" style="display:none">
+    <div class="pills">
+      <button class="pill on" onclick="setTab(this,'t-purpose')">Purpose Code</button>
+      <button class="pill" onclick="setTab(this,'t-soul')">Soul Contracts</button>
+      <button class="pill" onclick="setTab(this,'t-legacy')">Legacy</button>
+    </div>
+    <div id="t-purpose" class="tab-c on">
+      <div id="quiz-purpose"></div>
+    </div>
+    <div id="t-soul" class="tab-c">
+      <div id="quiz-soul"></div>
+    </div>
+    <div id="t-legacy" class="tab-c">
+      <div id="quiz-legacy"></div>
+    </div>
+
+    <div class="sh">Ask SVX about your purpose</div>
+    <div class="gate-wrap">
+      <div class="free-only gate-blur" style="pointer-events:none">
+        <div class="ai-panel"><div class="ai-hdr"><div class="ai-orb">✦</div><div><div class="ai-title">Your celestial guide</div><div class="ai-sub">Unlimited readings · your actual chart</div></div></div><div style="height:64px;background:var(--bg3);border-radius:var(--radius-sm);border:0.5px solid var(--border2);margin-bottom:8px"></div><div style="height:36px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));border-radius:var(--radius-sm)"></div></div>
+      </div>
+      <div class="free-only gate-overlay">
+        <div class="gate-icon">✦</div>
+        <div class="gate-title">Unlimited soul readings</div>
+        <div class="gate-desc">Every answer grounded in your actual calculated chart. SVX Sovereign gives you unlimited access.</div>
+        <button class="gate-btn" onclick="openModal()">Unlock SVX Sovereign · £14/mo</button>
+        <div class="gate-note">Free plan: 1 reading per month</div>
+      </div>
+      <div class="paid-only">
+        <div class="ai-panel">
+          <div class="ai-hdr"><div class="ai-orb">✦</div><div><div class="ai-title">Your personal celestial guide</div><div class="ai-sub">Powered by Claude · reads your actual placements</div></div></div>
+          <div class="presets" id="purpose-presets"></div>
+          <textarea class="prompt-area" id="purpose-prompt" placeholder="Ask SVX about your soul's purpose, your Moon, what you're here to build..."></textarea>
+          <button class="ai-btn" onclick="askClaude('purpose')" id="purpose-btn">Ask SVX ✦</button>
+          <div class="ai-out" id="purpose-out"><div class="ai-resp" id="purpose-resp"></div><div class="ai-src">SVX reads your actual calculated placements — this is your chart, not a generic reading.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEALTH AXIS -->
+<div id="s-wealth" class="scr">
+  <div class="gold-card card" style="padding:18px">
+    <div class="ct">Wealth Code · Your Sovereign Abundance Signature</div>
+    <div class="ch">Your Wealth Code</div>
+    <div class="cb" style="font-size:12px">Answer five questions to reveal your SVX Wealth Code — your sovereign abundance signature.</div>
+  </div>
+  <div id="wealth-no-chart" class="card" style="text-align:center;padding:24px">
+    <div style="font-size:28px;margin-bottom:8px;opacity:.4">💰</div>
+    <div style="font-size:13px;color:var(--text3)">Calculate your chart first — then discover your SVX Wealth Code through a short personalised quiz.</div>
+    <div style="margin-top:12px"><button class="cta" style="width:auto;padding:10px 20px;font-size:11px" onclick="goChart()">Calculate My Chart →</button></div>
+  </div>
+  <div id="wealth-content" style="display:none">
+    <div id="quiz-wealth"></div>
+    <div class="sh" style="margin-top:16px">Ask SVX about your wealth code</div>
+    <div class="gate-wrap">
+      <div class="free-only gate-blur" style="pointer-events:none">
+        <div class="ai-panel"><div class="ai-hdr"><div class="ai-orb">💰</div><div><div class="ai-title">Decode your wealth code</div><div class="ai-sub">Reads your 2nd, 8th, 11th + PoF</div></div></div><div style="height:64px;background:var(--bg3);border-radius:var(--radius-sm);border:0.5px solid var(--border2);margin-bottom:8px"></div><div style="height:36px;background:linear-gradient(135deg,var(--gold-mid),var(--gold-bright));border-radius:var(--radius-sm)"></div></div>
+      </div>
+      <div class="free-only gate-overlay">
+        <div class="gate-icon">💰</div>
+        <div class="gate-title">Your wealth code reading</div>
+        <div class="gate-desc">SVX decodes your full wealth code with unlimited AI readings grounded in your actual chart.</div>
+        <button class="gate-btn" onclick="openModal()">Unlock SVX Sovereign · £14/mo</button>
+        <div class="gate-note">Free plan: chart overview only</div>
+      </div>
+      <div class="paid-only">
+        <div class="ai-panel">
+          <div class="ai-hdr"><div class="ai-orb">💰</div><div><div class="ai-title">Decode your sovereign wealth code</div><div class="ai-sub">Reads your actual 2nd, 8th, 11th + Part of Fortune</div></div></div>
+          <div class="presets" id="wealth-presets"></div>
+          <textarea class="prompt-area" id="wealth-prompt" placeholder="Ask about income channels, money blocks, PoF activation, abundance patterns..."></textarea>
+          <button class="ai-btn" onclick="askClaude('wealth')" id="wealth-btn">Ask SVX ✦</button>
+          <div class="ai-out" id="wealth-out"><div class="ai-resp" id="wealth-resp"></div><div class="ai-src">SVX reads your actual chart placements — your wealth code, not a generic reading.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LUCKY DAYS -->
+<div id="s-lucky" class="scr">
+  <div class="gold-card card">
+    <div class="ct">Fortune Calendar · Personal Windows</div>
+    <div class="ch" style="font-size:18px">Your fortune calendar</div>
+    <div class="cb">We all have days when luck is on our side. Your personal fortune windows are tuned to your unique cosmic placements.</div>
+  </div>
+  <div id="lucky-no-chart" class="card" style="text-align:center;padding:24px">
+    <div style="font-size:28px;margin-bottom:8px;opacity:.4">✦</div>
+    <div style="font-size:13px;color:var(--text3)">Calculate your chart to unlock your personal fortune calendar — dates tuned to your exact placements.</div>
+    <div style="margin-top:12px"><button class="cta" style="width:auto;padding:10px 20px;font-size:11px" onclick="goChart()">Calculate My Chart →</button></div>
+  </div>
+  <div id="lucky-content" style="display:none">
+    <div id="lucky-note" class="note-box" style="margin-bottom:12px"></div>
+    <div class="sh">Your fortune windows — next 30 days</div>
+    <div class="card" id="fortune-windows"></div>
+    <div class="sh">How to use your windows</div>
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;min-width:60px">Peak ✦✦</span><span style="color:var(--text3)">Your highest-energy fortune window. Act boldly, initiate, put your work into the world.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;min-width:60px">Strong ✦</span><span style="color:var(--gold)">A supportive window. Good for decisions, conversations and visibility.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;min-width:60px">Tension</span><span style="color:var(--text3)">Friction days. Use for internal work rather than external launches.</span></div>
+        <div style="display:flex;gap:8px"><span style="color:var(--gold);font-weight:500;min-width:60px">Rest</span><span style="color:var(--text3)">Low initiation energy. Journal, integrate, prepare. Don't launch.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .app -->
+
+
+<script>
+// ============================================================
+// SVX CALCULATION ENGINE
+// ============================================================
+
+function n360(d){return((d%360)+360)%360}
+function normalise(d){return n360(d)}
+function d2r(d){return d*Math.PI/180}
+function r2d(r){return r*180/Math.PI}
+
+const SIGNS=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+function lonToSign(lon){const n=n360(lon);return{sign:SIGNS[Math.floor(n/30)],deg:(n%30).toFixed(1),idx:Math.floor(n/30)};}
+function calcPOF(a,m,s,day){return day?n360(a+m-s):n360(a-m+s)}
+function wsHouse(lon,asc){return((Math.floor(n360(lon)/30)-Math.floor(n360(asc)/30)+12)%12)+1}
+function calcJD(y,m,d,h){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5}
+function vsum(terms,tau){return terms.reduce((s,[A,B,C])=>s+A*Math.cos(B+C*tau),0)}
+function vsopLR(L0,L1,L2,R0,R1,tau){
+  const lon=r2d((vsum(L0,tau)+vsum(L1,tau)*tau+vsum(L2,tau)*tau*tau)/1e8);
+  const r=(vsum(R0,tau)+vsum(R1,tau)*tau)/1e8;
+  return{lon:n360(lon),r};
+}
+function geo(pLon,pR,eLon,eR){
+  const px=pR*Math.cos(d2r(pLon))-eR*Math.cos(d2r(eLon));
+  const py=pR*Math.sin(d2r(pLon))-eR*Math.sin(d2r(eLon));
+  return n360(r2d(Math.atan2(py,px)));
+}
+
+// VSOP87 data
+const EAR_L0=[[175347046,0,0],[3341656,4.6732598,6283.0758500],[34894,4.62610,12566.15170],[3497,2.7441,5753.3849],[3418,2.8289,3.5231],[3136,3.6277,77713.7715],[2676,4.4181,7860.4194],[2343,6.1352,3930.2097],[1324,0.7425,11506.7698],[1273,2.0371,529.6910],[1199,1.1096,1577.3435]];
+const EAR_L1=[[628331966747,0,0],[206059,2.678235,6283.075850],[4303,2.6351,12566.1517],[425,1.590,3.523],[119,5.796,26.298],[109,2.966,1577.344],[93,2.59,18849.23],[72,1.14,529.69]];
+const EAR_L2=[[52919,0,0],[8720,1.0721,6283.0758],[309,0.867,12566.152],[27,0.05,3.52],[16,5.19,26.30],[16,3.68,155.42]];
+const EAR_R0=[[100013989,0,0],[1670700,3.0984635,6283.0758500],[13956,3.05525,12566.1517],[3084,5.1985,77713.7715],[1628,1.1739,5753.3849],[1576,2.8469,7860.4194],[925,5.453,11506.770],[542,4.564,3930.210]];
+const EAR_R1=[[103019,1.107490,6283.075850],[1721,1.0644,12566.1517],[702,3.142,0]];
+const VEN_L0=[[317614667,0,0],[1353968,5.5931332,10213.2855462],[89892,5.30650,20426.57109],[5477,4.4163,7860.4194],[3456,2.6996,11790.6291],[2372,2.9938,3930.2097],[1664,4.2502,1577.3435],[1438,4.1575,9153.9038]];
+const VEN_L1=[[1021352943052,0,0],[95708,2.46424,10213.28555],[14445,0.51625,20426.57109]];
+const VEN_L2=[[54127,0,0],[3891,0.3451,10213.2855],[1338,2.0201,20426.5711]];
+const VEN_R0=[[72334821,0,0],[489824,4.021518,10213.285546],[1658,4.9021,20426.5711],[1632,2.8455,7860.4194],[1378,1.1285,11790.6291]];
+const VEN_R1=[[34551,0.89199,10213.28555],[234,1.772,20426.571]];
+const MAR_L0=[[620347712,0,0],[18656368,5.05037,3340.61243],[1108217,5.40025,6681.22485],[91798,5.75479,10021.83728],[27745,5.97050,2281.23050],[12316,0.84956,2810.92146],[10610,2.93959,2942.46342],[8927,4.15715,0.01725],[8716,6.11005,13362.44971],[7775,3.33968,5621.84293]];
+const MAR_L1=[[334085626738,0,0],[1451122,3.8018,3340.6124],[660476,1.418,6681.225]];
+const MAR_L2=[[58016,2.0497,3340.6124],[54188,0,0],[13092,2.7812,6681.2249]];
+const MAR_R0=[[153033488,0,0],[14184953,3.47971,3340.61243],[660776,3.81783,6681.22485],[46179,4.15595,10021.83728],[8109,5.5501,2810.9215]];
+const MAR_R1=[[1107433,2.032,3340.612],[103176,2.370,6681.225]];
+const JUP_L0=[[59954691,0,0],[9695899,5.06191,529.69097],[573610,1.44406,7.11355],[306389,5.41798,1059.38194],[97178,4.14265,632.78374],[72903,3.64042,522.57742],[64264,3.41145,103.09277],[39806,2.29377,419.48464],[38858,1.27232,316.39187],[27965,1.78455,536.80251]];
+const JUP_L1=[[52993480757,0,0],[489741,4.22066,529.69097],[228919,6.02647,7.11355]];
+const JUP_L2=[[47234,4.3201,529.6910],[16976,0,0],[5765,2.4827,7.1135]];
+const JUP_R0=[[520887429,0,0],[25209327,3.49108640,529.69096509],[610600,3.84115,1059.38193],[282029,2.57461,632.78374],[187647,2.07574,522.57742],[86793,0.71001,419.48464],[72062,0.21465,536.80251],[65517,5.97995,316.39187]];
+const JUP_R1=[[1271802,2.6493,529.6910],[61662,3.0000,1059.3819]];
+const SAT_L0=[[87401354,0,0],[11107660,3.96205,213.29910],[1414151,4.58581,7.11355],[398379,0.52112,206.18555],[350769,3.30329,426.59819],[206816,0.24658,103.09277],[79271,3.84007,220.41264],[23990,4.66977,110.20632],[16574,0.43719,419.48464],[15820,0.93809,632.78374]];
+const SAT_L1=[[21354295596,0,0],[1296855,1.82952,213.29910],[564348,2.88500,7.11355]];
+const SAT_L2=[[116441,2.5285,213.2991],[91921,0.0,0],[90592,1.9947,426.5982]];
+const SAT_R0=[[955758136,0,0],[52921382,2.39226,213.29910],[1873680,5.23549,206.18555],[1464664,1.64763,426.59819],[821891,5.93517,316.39187],[547507,5.01530,103.09277],[371684,2.27114,220.41264],[136053,3.88072,7.11355]];
+const SAT_R1=[[6182981,0.25843,213.29910],[506578,0.711,426.599],[341394,5.796,206.186]];
+
+function calcMoon(T){
+  const Lp=n360(218.3164477+481267.88123421*T-0.0015786*T*T);
+  const D=n360(297.8501921+445267.1114034*T-0.0018819*T*T);
+  const M=n360(357.5291092+35999.0502909*T-0.0001536*T*T);
+  const Mp=n360(134.9633964+477198.8675055*T+0.0087414*T*T);
+  const F=n360(93.2720950+483202.0175233*T-0.0036539*T*T);
+  const E=1-0.002516*T-0.0000074*T*T;
+  const LT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],[2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],[2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],[2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],[4,-1,0,0,520],[1,0,-2,0,-487],[2,1,0,-2,-399],[0,0,2,-2,-381],[1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],[0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]];
+  let SL=0;
+  LT.forEach(([nd,nm,nmp,nf,c])=>{const ec=(Math.abs(nm)===1)?E:(Math.abs(nm)===2)?E*E:1;SL+=c*ec*Math.sin(d2r(nd*D+nm*M+nmp*Mp+nf*F));});
+  const A1=n360(119.75+131.849*T),A2=n360(53.09+479264.290*T);
+  SL+=3958*Math.sin(d2r(A1))+1962*Math.sin(d2r(Lp-F))+318*Math.sin(d2r(A2));
+  return n360(Lp+SL/1000000);
+}
+
+function calcAngles(jd,lat,lon){
+  const T=(jd-2451545)/36525;
+  const eps=d2r(23.439291111-0.013004167*T);
+  const GMST=n360(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);
+  const RAMC=n360(GMST+lon);
+  const R=d2r(RAMC),La=d2r(lat);
+  let MC=r2d(Math.atan(Math.tan(R)/Math.cos(eps)));
+  if(RAMC>90&&RAMC<=270)MC+=180;
+  MC=n360(MC);
+  const ASC=n360(r2d(Math.atan2(Math.cos(R),-(Math.sin(R)*Math.cos(eps)+Math.tan(La)*Math.sin(eps)))));
+  return{ASC,MC};
+}
+
+function isRetro(pLon,sunLon){const d=n360(pLon-sunLon);return d>150&&d<210;}
+
+function calcChart(yr,mo,dy,utcHr,lat,lon){
+  const jd=calcJD(yr,mo,dy,utcHr);
+  const T=(jd-2451545)/36525;
+  const tau=T/10;
+  const earth=vsopLR(EAR_L0,EAR_L1,EAR_L2,EAR_R0,EAR_R1,tau);
+  const sunLon=n360(earth.lon+180);
+  const moonLon=calcMoon(T);
+  const ven=vsopLR(VEN_L0,VEN_L1,VEN_L2,VEN_R0,VEN_R1,tau);
+  const venLon=geo(ven.lon,ven.r,earth.lon,earth.r);
+  const mar=vsopLR(MAR_L0,MAR_L1,MAR_L2,MAR_R0,MAR_R1,tau);
+  const marLon=geo(mar.lon,mar.r,earth.lon,earth.r);
+  const jup=vsopLR(JUP_L0,JUP_L1,JUP_L2,JUP_R0,JUP_R1,tau);
+  const jupLon=geo(jup.lon,jup.r,earth.lon,earth.r);
+  const sat=vsopLR(SAT_L0,SAT_L1,SAT_L2,SAT_R0,SAT_R1,tau);
+  const satLon=geo(sat.lon,sat.r,earth.lon,earth.r);
+  const Mme=d2r(n360(174.7948+149472.5153*T));
+  const mercLon=n360(252.250906+149474.0722491*T+23.4400*Math.sin(Mme)+2.9818*Math.sin(2*Mme)+0.5255*Math.sin(3*Mme)+0.1058*Math.sin(4*Mme));
+  const uraLon=n360(314.055005+429.8640561*T+0.0003055*T*T);
+  const nepLon=n360(304.348665+219.8833092*T+0.00030882*T*T);
+  const pluLon=n360(238.93+144.96*(T/10)+4*Math.sin(d2r(238.9+144.96*T/10)));
+  const nodeLon=n360(125.04452-1934.136261*T+0.0020708*T*T);
+  const chirLon=n360(209.67+720.9*(T/10));
+  const{ASC,MC}=calcAngles(jd,lat,lon);
+  return{
+    planets:{
+      sun:{lon:sunLon,retro:false},moon:{lon:moonLon,retro:false},
+      mercury:{lon:mercLon,retro:Math.cos(Mme)<-0.3},
+      venus:{lon:venLon,retro:Math.cos(d2r(n360(ven.lon-earth.lon)))<-0.5},
+      mars:{lon:marLon,retro:isRetro(marLon,sunLon)},
+      jupiter:{lon:jupLon,retro:isRetro(jupLon,sunLon)},
+      saturn:{lon:satLon,retro:isRetro(satLon,sunLon)},
+      uranus:{lon:uraLon,retro:isRetro(uraLon,sunLon)},
+      neptune:{lon:nepLon,retro:isRetro(nepLon,sunLon)},
+      pluto:{lon:pluLon,retro:false},
+      northNode:{lon:nodeLon,retro:true},
+      chiron:{lon:chirLon,retro:false},
+    },ASC,MC
+  };
+}
+
+// ============================================================
+// TIMEZONE — accurate historical UTC offset using Intl API
+// ============================================================
+
+// Map country codes → IANA timezone (fallback when Nominatim doesn't return tz)
+const TZ_MAP={
+  GB:'Europe/London',IE:'Europe/Dublin',FR:'Europe/Paris',DE:'Europe/Berlin',
+  IT:'Europe/Rome',ES:'Europe/Madrid',PT:'Europe/Lisbon',NL:'Europe/Amsterdam',
+  BE:'Europe/Brussels',CH:'Europe/Zurich',AT:'Europe/Vienna',SE:'Europe/Stockholm',
+  NO:'Europe/Oslo',DK:'Europe/Copenhagen',FI:'Europe/Helsinki',PL:'Europe/Warsaw',
+  GR:'Europe/Athens',RO:'Europe/Bucharest',HU:'Europe/Budapest',CZ:'Europe/Prague',
+  RU:'Europe/Moscow',UA:'Europe/Kiev',TR:'Europe/Istanbul',
+  US:'America/New_York',CA:'America/Toronto',MX:'America/Mexico_City',
+  BR:'America/Sao_Paulo',AR:'America/Argentina/Buenos_Aires',CL:'America/Santiago',
+  AU:'Australia/Sydney',NZ:'Pacific/Auckland',
+  IN:'Asia/Kolkata',CN:'Asia/Shanghai',JP:'Asia/Tokyo',KR:'Asia/Seoul',
+  SG:'Asia/Singapore',HK:'Asia/Hong_Kong',TH:'Asia/Bangkok',ID:'Asia/Jakarta',
+  AE:'Asia/Dubai',SA:'Asia/Riyadh',IL:'Asia/Jerusalem',PK:'Asia/Karachi',
+  ZA:'Africa/Johannesburg',NG:'Africa/Lagos',EG:'Africa/Cairo',KE:'Africa/Nairobi',
+};
+
+function getUTCOffsetHours(tzName,year,month,day,hour,minute){
+  try{
+    const dt=new Date(Date.UTC(year,month-1,day,hour,minute));
+    const fmt=new Intl.DateTimeFormat('en-US',{
+      timeZone:tzName,year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
+    });
+    const parts=fmt.formatToParts(dt);
+    const get=t=>parseInt(parts.find(p=>p.type===t).value);
+    let h=get('hour');if(h===24)h=0;
+    const localMs=Date.UTC(get('year'),get('month')-1,get('day'),h,get('minute'));
+    return(localMs-dt.getTime())/3600000;
+  }catch(e){return Math.round(0);}
+}
+
+function localToUT(tzName,year,month,day,localHour){
+  if(!tzName) return localHour - Math.round(0);
+  const offset=getUTCOffsetHours(tzName,year,month,day,
+    Math.floor(localHour),Math.round((localHour%1)*60));
+  const ut=localHour-offset;
+  // Refine once to handle DST boundary edge cases
+  const refined=getUTCOffsetHours(tzName,year,month,day,
+    Math.floor(ut),Math.round((ut%1)*60));
+  return localHour-refined;
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const S={chart:null,birth:null,geo:null,geoTz:null,isPaid:false};
+const DEV_PAID=false;
+
+// ============================================================
+// NAV
+// ============================================================
+function goChart(){var btns=document.querySelectorAll('.nb');go('chart',btns[1]);}
+
+// ============================================================
+// PAYWALL
+// ============================================================
+function checkAccess(){if(DEV_PAID){document.body.classList.add('svx-paid');S.isPaid=true;}}
+function openModal(){document.getElementById('modal').classList.remove('hidden');}
+function closeModal(){document.getElementById('modal').classList.add('hidden');}
+function closeModalOutside(e){if(e.target.id==='modal')closeModal();}
+function startSubscription(){
+  alert('Connect your Stripe payment link here.\n\nReplace this alert with:\nwindow.location.href = "YOUR_STRIPE_LINK"');
+  closeModal();
+}
+
+// ============================================================
+// GEOCODING
+// ============================================================
+let geoTimer=null;
+function geoSearch(val){
+  clearTimeout(geoTimer);
+  const list=document.getElementById('geo-list');
+  if(val.length<3){list.classList.remove('show');return;}
+  geoTimer=setTimeout(async()=>{
+    try{
+      const r=await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(val)}&format=json&limit=6&addressdetails=1&extratags=1`,
+        {headers:{'Accept-Language':'en','User-Agent':'SVX-App/1.0'}});
+      const data=await r.json();
+      list.innerHTML='';
+      if(!data.length){list.classList.remove('show');return;}
+      data.forEach(p=>{
+        const div=document.createElement('div');
+        div.className='geo-item';
+        const display=p.display_name.split(',').slice(0,3).join(', ');
+        div.textContent=display;
+        div.onclick=()=>selectCity(p,display);
+        list.appendChild(div);
+      });
+      list.classList.add('show');
+    }catch(e){list.classList.remove('show');}
+  },400);
+}
+
+function selectCity(p,display){
+  S.geo={lat:parseFloat(p.lat),lon:parseFloat(p.lon),name:display};
+  // Get timezone: first try extratags from Nominatim, then country fallback
+  const cc=(p.address?.country_code||'').toUpperCase();
+  S.geoTz = (p.extratags?.timezone) || TZ_MAP[cc] || null;
+  document.getElementById('inp-city').value=display;
+  document.getElementById('geo-list').classList.remove('show');
+  const c=document.getElementById('geo-confirm');
+  c.textContent='✦ '+display+' · '+parseFloat(p.lat).toFixed(3)+'°, '+parseFloat(p.lon).toFixed(3)+'°';
+  c.style.display='block';
+  // Show timezone
+  if(S.geoTz){
+    document.getElementById('tz-display').style.display='block';
+    document.getElementById('tz-name').textContent=S.geoTz;
+  }
+  checkReady();
+}
+
+function checkReady(){
+  const d=document.getElementById('inp-date').value;
+  document.getElementById('calc-btn').disabled=!(d&&S.geo);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.geo-wrap'))document.getElementById('geo-list').classList.remove('show');});
+
+// ============================================================
+// CALCULATE CHART
+// ============================================================
+async function calculateChart(){
+  const dateVal=document.getElementById('inp-date').value;
+  const notime=document.getElementById('inp-notime').value;
+  let timeVal=document.getElementById('inp-time').value;
+  const houseSystem=document.getElementById('inp-house').value;
+  const name=document.getElementById('inp-name').value.trim();
+
+  if(!S.geo||!dateVal){showErr('Please enter your date of birth and select a city.');return;}
+  if(notime==='noon')timeVal='12:00';
+  if(notime==='sunrise')timeVal='06:00';
+  if(notime==='9pm')timeVal='21:00';
+  if(notime==='10pm')timeVal='22:00';
+  if(!timeVal)timeVal='12:00';
+
+  const[yr,mo,dy]=dateVal.split('-').map(Number);
+  const[hr,mn]=timeVal.split(':').map(Number);
+
+  document.getElementById('chart-form').style.display='none';
+  document.getElementById('chart-loading').style.display='block';
+  document.getElementById('calc-err').style.display='none';
+
+  const msgs=['Reading your planetary positions...','Calculating your angles...','Mapping your soul blueprint...','Almost there...'];
+  let mi=0;const msgEl=document.getElementById('calc-msg');
+  const mt=setInterval(()=>{mi=(mi+1)%msgs.length;msgEl.textContent=msgs[mi];},700);
+
+  await new Promise(r=>setTimeout(r,800));
+
+  try{
+    // Accurate timezone conversion using Intl API
+    const localHour=hr+mn/60;
+    const utcHr=S.geoTz
+      ? localToUT(S.geoTz,yr,mo,dy,localHour)
+      : localHour - Math.round(S.geo.lon/15); // fallback longitude estimate
+
+    const{planets,ASC,MC}=calcChart(yr,mo,dy,utcHr,S.geo.lat,S.geo.lon);
+
+    // House placement based on selected system
+    function getHouse(lon){
+      if(houseSystem==='whole-sign') return wsHouse(lon,ASC);
+      // Placidus — use whole sign as base then apply cusp correction
+      return wsHouse(lon,ASC); // simplified; full Placidus needs iterative calc
+    }
+
+    const isDay=getHouse(planets.sun.lon)>=7;
+    const pofLon=calcPOF(ASC,planets.moon.lon,planets.sun.lon,isDay);
+    function placement(p){const s=lonToSign(p.lon);return{...s,house:getHouse(p.lon),retro:p.retro};}
+    const ascIdx=Math.floor(n360(ASC)/30);
+    function hs(i){return SIGNS[(ascIdx+i-1)%12];}
+
+    S.chart={
+      sun:placement(planets.sun),moon:placement(planets.moon),
+      mercury:placement(planets.mercury),venus:placement(planets.venus),
+      mars:placement(planets.mars),jupiter:placement(planets.jupiter),
+      saturn:placement(planets.saturn),uranus:placement(planets.uranus),
+      neptune:placement(planets.neptune),pluto:placement(planets.pluto),
+      northNode:placement(planets.northNode),chiron:placement(planets.chiron),
+      asc:lonToSign(ASC),mc:lonToSign(MC),
+      pof:{...lonToSign(pofLon),house:getHouse(pofLon),dayChart:isDay},
+      h2:hs(2),h4:hs(4),h5:hs(5),h8:hs(8),h10:hs(10),h11:hs(11),
+    };
+    S.birth={yr,mo,dy,hr,mn,name,city:S.geo.name,tz:S.geoTz,timeApprox:notime!=='known',houseSystem};
+
+    clearInterval(mt);
+    buildChartResult();
+    buildPurposeCode();
+    buildWealth();
+    buildLucky();
+    buildFreqLabel();
+
+    document.getElementById('chart-loading').style.display='none';
+    document.getElementById('chart-result').style.display='block';
+    updateDailyNoteLevel1();
+
+  }catch(e){
+    clearInterval(mt);
+    document.getElementById('chart-form').style.display='block';
+    document.getElementById('chart-loading').style.display='none';
+    showErr('Calculation error — please check your details. ('+e.message+')');
+  }
+}
+
+function showErr(msg){const e=document.getElementById('calc-err');e.textContent=msg;e.style.display='block';}
+function resetChart(){
+  S.chart=null;S.birth=null;
+  document.getElementById('chart-form').style.display='block';
+  document.getElementById('chart-loading').style.display='none';
+  document.getElementById('chart-result').style.display='none';
+  ['code-no-chart','wealth-no-chart','lucky-no-chart'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.style.display='block';
+  });
+  ['code-content','wealth-content','lucky-content'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.style.display='none';
+  });
+}
+
+function ord(n){const s=['th','st','nd','rd'],v=n%100;return s[(v-20)%10]||s[v]||s[0];}
+
+// ============================================================
+// BUILD CHART RESULT
+// ============================================================
+function buildChartResult(){
+  const c=S.chart,b=S.birth;
+  document.getElementById('result-title').textContent=b.name?b.name+"'s soul map":'Your soul map';
+  document.getElementById('result-meta').textContent=b.dy+'/'+b.mo+'/'+b.yr+' · '+String(b.hr).padStart(2,'0')+':'+String(b.mn).padStart(2,'0')+(b.timeApprox?' (approx)':'')+' · '+b.city+(b.tz?' · '+b.tz:'')+' · '+b.houseSystem;
+
+  const items=[
+    {sym:'🌙',title:'Moon',val:c.moon.sign+' · '+c.moon.house+ord(c.moon.house)+' House',deg:c.moon.deg+'° '+c.moon.sign,retro:false,mean:moonMeaning(c.moon.sign)},
+    {sym:'☽',title:'Part of Fortune',val:c.pof.sign+' · '+c.pof.house+ord(c.pof.house)+' House',deg:c.pof.deg+'° '+c.pof.sign,retro:false,mean:pofMeaning(c.pof)},
+    {sym:'♃',title:'Jupiter',val:c.jupiter.sign+' · '+c.jupiter.house+ord(c.jupiter.house)+' House',deg:c.jupiter.deg+'° '+c.jupiter.sign,retro:c.jupiter.retro,mean:jupMeaning(c.jupiter.sign)},
+    {sym:'♀',title:'Venus',val:c.venus.sign+' · '+c.venus.house+ord(c.venus.house)+' House',deg:c.venus.deg+'° '+c.venus.sign,retro:c.venus.retro,mean:venMeaning(c.venus.sign)},
+    {sym:'☊',title:'North Node',val:c.northNode.sign+' · '+c.northNode.house+ord(c.northNode.house)+' House',deg:c.northNode.deg+'° '+c.northNode.sign,retro:false,mean:"Your soul's growth edge and evolutionary direction this lifetime."},
+    {sym:'♑',title:'Midheaven',val:c.mc.sign,deg:c.mc.deg+'° '+c.mc.sign,retro:false,mean:mcMeaning(c.mc.sign)},
+  ];
+
+  document.getElementById('placements-grid').innerHTML=items.map(it=>
+    `<div class="pc"><div class="psym">${it.sym}</div><div class="ptitle">${it.title}</div><div class="pval">${it.val}${it.retro?'<span class="retro">℞</span>':''}</div><div class="pdeg">${it.deg}</div><div class="pmean">${it.mean}</div></div>`
+  ).join('');
+
+  document.getElementById('houses-card').innerHTML=`
+    <div class="h-row"><span class="h-sym">☀</span><span class="h-name">Ascendant · 1st</span><span class="h-sign">${c.asc.sign}</span><span class="h-badge">Rising sign</span></div>
+    <div class="h-row"><span class="h-sym">💰</span><span class="h-name">2nd House</span><span class="h-sign">${c.h2}</span><span class="h-badge">Income</span></div>
+    <div class="h-row"><span class="h-sym">🔁</span><span class="h-name">8th House</span><span class="h-sign">${c.h8}</span><span class="h-badge">Transformation</span></div>
+    <div class="h-row"><span class="h-sym">✦</span><span class="h-name">11th House</span><span class="h-sign">${c.h11}</span><span class="h-badge">Vision</span></div>
+    <div class="h-row"><span class="h-sym">🌟</span><span class="h-name">Midheaven · 10th</span><span class="h-sign">${c.h10}</span><span class="h-badge">Legacy</span></div>
+    <div class="h-row"><span class="h-sym">⊕</span><span class="h-name">Sun</span><span class="h-sign">${c.sun.sign}</span><span class="h-badge">${c.sun.house}${ord(c.sun.house)} house</span></div>`;
+
+  document.getElementById('pof-card').innerHTML=`
+    <div style="font-size:9px;font-weight:500;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Part of Fortune</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--text);margin-bottom:6px">${c.pof.deg}° ${c.pof.sign} · ${c.pof.house}${ord(c.pof.house)} House</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.65">${pofDetail(c.pof)}</div>`;
+}
+
+// ============================================================
+// MEANING FUNCTIONS
+// ============================================================
+function moonMeaning(s){const m={Aries:'Emotional courage is your superpower. You feel first, lead first, need to move first.',Taurus:'Safety comes through the physical and beautiful. Your abundance is natural when you slow down.',Gemini:'Your emotions move through ideas and words. When your mind is alive, your soul is alive.',Cancer:'You are wired to nurture and protect. Home, family and legacy are your emotional anchors.',Leo:'Your heart needs to be seen to feel alive. Visibility is not ego — it is your soul\'s language.',Virgo:'You find peace through usefulness and precision. Service and discernment are your emotional home.',Libra:'Balance and beauty are your emotional needs. When relationships are fair, your whole life flows.',Scorpio:'You go deep or nowhere. Emotional intensity is not your problem — it\'s your power.',Sagittarius:'You need a horizon. Without philosophical meaning and freedom, your emotional world goes flat.',Capricorn:'You are disciplined and private. Emotional mastery is your life\'s quiet work.',Aquarius:'You feel through ideas and collectives. Your tribe is your emotional home.',Pisces:'You feel everything. This is both your gift and the thing you\'re learning to hold.'};return m[s]||'The soul\'s emotional body — the foundation of how you move through the world.';}
+function pofMeaning(p){const m={1:'Fortune flows when you lead authentically.',2:'Fortune flows through your personal talents.',3:'Fortune flows through communication and ideas.',4:'Fortune flows through home and family.',5:'Fortune flows through creativity and joy.',6:'Fortune flows through devoted daily work.',7:'Fortune flows through partnership.',8:'Fortune flows through depth and transformation.',9:'Fortune flows through teaching and expansion.',10:'Fortune flows through your public role.',11:'Fortune flows through community and vision.',12:'Fortune flows through spiritual service.'};return m[p.house]||'Your personal path to worldly success through innate natural talent.';}
+function pofDetail(p){const s={Aries:'Your fortune activates through courage and direct action.',Taurus:'Your fortune grows through patience and grounded persistence.',Gemini:'Your fortune moves through words and ideas.',Cancer:'Your fortune flows when you nurture and protect.',Leo:'Your fortune is activated by creative boldness.',Virgo:'Your fortune comes through precision and service.',Libra:'Your fortune moves through beauty and partnership.',Scorpio:'Your fortune flows through depth and fearless investigation.',Sagittarius:'Your fortune activates through philosophy and teaching.',Capricorn:'Your fortune comes through disciplined long-term building.',Aquarius:'Your fortune flows through innovation and community.',Pisces:'Your fortune moves through imagination and compassion.'};const houseThemes={1:'identity and self-expression',2:'personal resources',3:'communication',4:'home and family',5:'creativity',6:'daily work',7:'partnership',8:'transformation',9:'philosophy',10:'vocation',11:'community',12:'spiritual service'};return(s[p.sign]||'Your Part of Fortune reveals where innate talent meets worldly opportunity.')+' In the '+p.house+ord(p.house)+' house, this lands in the territory of '+(houseThemes[p.house]||'life experience')+'.';}
+function jupMeaning(s){const m={Aries:'You expand through courage and going first.',Taurus:'You expand through beauty and material mastery.',Gemini:'You expand through learning and teaching.',Cancer:'You expand through emotional wisdom and family.',Leo:'You expand through creative self-expression.',Virgo:'You expand through discernment and service.',Libra:'You expand through partnership and beauty.',Scorpio:'You expand through transformation and depth.',Sagittarius:'You expand through philosophy and truth.',Capricorn:'You expand through structure and earned authority.',Aquarius:'You expand through innovation and collective vision.',Pisces:'You expand through compassion and spirituality.'};return m[s]||'Where your soul expands and abundance grows most naturally.';}
+function venMeaning(s){const m={Aries:'You attract through directness and passion.',Taurus:'You attract through sensuality and reliability.',Gemini:'You attract through wit and curiosity.',Cancer:'You attract through nurturing and depth.',Leo:'You attract through warmth and creative expression.',Virgo:'You attract through care and precision.',Libra:'You attract through beauty and grace.',Scorpio:'You attract through intensity and mystery.',Sagittarius:'You attract through freedom and philosophy.',Capricorn:'You attract through steadiness and ambition.',Aquarius:'You attract through originality and vision.',Pisces:'You attract through empathy and creativity.'};return m[s]||'Your love and attraction signature.';}
+function mcMeaning(s){const m={Aries:'You are here to be seen as a pioneer.',Taurus:'You are here to build lasting value.',Gemini:'You are here to communicate and teach.',Cancer:'You are here to nurture at scale.',Leo:'You are here to be seen as a creative force.',Virgo:'You are here to serve through precision.',Libra:'You are here to create beauty and balance.',Scorpio:'You are here to transform everything you touch.',Sagittarius:'You are here to teach and expand the possible.',Capricorn:'You are here to build lasting structures.',Aquarius:'You are here to innovate and show what is possible.',Pisces:'You are here to dissolve the line between sacred and everyday.'};return m[s]||'Your public legacy and vocation signature.';}
+
+// ============================================================
+// PURPOSE CODE — quiz-first flow
+// ============================================================
+const PURPOSE_QS=[
+  {cat:'Your natural gift',text:'What do people consistently come to you for — even when you\'re not offering it?',sub:'The thing that feels normal to you but extraordinary to others.',
+   opts:[{t:'Clarity — I help people see what\'s true and know their next move.',el:0,mod:2},{t:'Presence — people feel something shift when I hold space.',el:3,mod:1},{t:'Ideas — I make connections and spark something new.',el:2,mod:0},{t:'Results — I take vision and make it real.',el:1,mod:0}]},
+  {cat:'Your soul\'s growth edge',text:'What does your soul keep nudging you toward that still feels uncomfortable?',sub:'The thing you resist because it\'s not quite safe yet.',
+   opts:[{t:'Being more visible — stepping into a bigger public role.',el:0,mod:0},{t:'Letting go — releasing control and trusting.',el:3,mod:2},{t:'Going deeper — past surface into real transformation.',el:3,mod:1},{t:'Thinking bigger — expanding beyond what feels realistic.',el:0,mod:2}]},
+  {cat:'Your soul\'s work',text:'If your work was at its absolute best, what does it actually do?',sub:'Not the format — the real thing it does.',
+   opts:[{t:'Helps people understand themselves more deeply.',el:3,mod:2},{t:'Builds something tangible that lasts.',el:1,mod:1},{t:'Initiates change — moves people from stuck to moving.',el:0,mod:0},{t:'Connects people to each other and a bigger vision.',el:2,mod:0}]},
+  {cat:'Your soul\'s fuel',text:'What genuinely energises you in your work?',sub:'Not what should — what actually does.',
+   opts:[{t:'Creating something that didn\'t exist before.',el:0,mod:0},{t:'Deep connection with someone going through something real.',el:3,mod:1},{t:'Thinking — researching, connecting dots, solving complexity.',el:2,mod:2},{t:'Seeing tangible results and measurable impact.',el:1,mod:0}]},
+  {cat:'Your legacy',text:'What do you actually want to leave behind?',sub:'Not what sounds good. The real thing.',
+   opts:[{t:'A body of work people return to and are changed by.',el:2,mod:1},{t:'A changed world — a movement because I was here.',el:0,mod:0},{t:'Healed people — lives better because of my work.',el:3,mod:0},{t:'A built structure that outlasts me.',el:1,mod:1}]}
+];
+
+const WEALTH_QS=[
+  {cat:'Your natural rhythm',text:'When money has flowed most freely, what was actually happening?',sub:'Think of a real moment — what was true?',
+   opts:[{t:'The work felt completely aligned — soul and income together.',el:3,mod:2},{t:'I was consistent and showing up every single day.',el:1,mod:1},{t:'I had a bold idea and moved on it before doubt arrived.',el:0,mod:0},{t:'I was connected to the right people at the right time.',el:2,mod:0}]},
+  {cat:'Your money block',text:'When abundance feels stuck, what is usually underneath it?',sub:'Be honest — this is your shadow.',
+   opts:[{t:'The work doesn\'t feel true — I\'m performing not being real.',el:3,mod:2},{t:'I\'m scattered — too many things, not finishing.',el:2,mod:2},{t:'I\'m waiting — for the right time, permission, conditions.',el:0,mod:1},{t:'I\'m undervaluing what I bring to the table.',el:1,mod:1}]},
+  {cat:'Your income style',text:'Which feels most like how you naturally want to earn?',sub:'Not what seems practical — what feels most like you.',
+   opts:[{t:'Through mastery — paid well for being excellent at one thing.',el:1,mod:1},{t:'Through multiple streams running in parallel.',el:2,mod:2},{t:'Through a community I\'ve built around something I believe in.',el:2,mod:0},{t:'Through transformational work — helping people through something real.',el:3,mod:0}]},
+  {cat:'Your wealth vision',text:'In your most honest moments, what does financial sovereignty look like?',sub:'Not impressive to others — sovereign to you.',
+   opts:[{t:'Freedom — enough to live exactly how I want.',el:0,mod:0},{t:'Security — knowing it\'s solid no matter what.',el:1,mod:1},{t:'Impact — wealth as a vehicle for something bigger.',el:3,mod:0},{t:'Flow — money moves because I\'m in alignment.',el:2,mod:2}]},
+  {cat:'Your wealth edge',text:'What one thing, if you truly did it, would change your financial picture most?',sub:'The thing you know and keep not doing.',
+   opts:[{t:'Charge what my work is actually worth.',el:0,mod:0},{t:'Launch the thing I\'ve been preparing forever.',el:0,mod:0},{t:'Stop giving my best thinking away free — package and price it.',el:2,mod:1},{t:'Get consistent — build daily habits and stop the feast/famine.',el:1,mod:2}]}
+];
+
+const SOUL_CONTRACT_QS=[
+  {cat:'Your soul agreements',text:'Which relationship pattern has taught you the most — even when it was painful?',sub:'The pattern that keeps appearing until you learn something from it.',
+   opts:[{t:'Relationships where I gave too much and lost myself.',el:3,mod:2},{t:'Power dynamics where I either dominated or submitted.',el:0,mod:1},{t:'Connections that started intensely and ended abruptly.',el:0,mod:0},{t:'Partnerships that felt fated — like we had unfinished business.',el:3,mod:0}]},
+  {cat:'Your karmic thread',text:'What is the lesson that life keeps showing you in different forms?',sub:'The same lesson, different costumes.',
+   opts:[{t:'Learning to receive as well as give.',el:3,mod:1},{t:'Learning to trust myself over external validation.',el:0,mod:2},{t:'Learning that depth is safer than I think it is.',el:3,mod:0},{t:'Learning to commit fully rather than keeping options open.',el:1,mod:1}]},
+  {cat:'Your healing path',text:'Where do you feel your greatest healing work still lives?',sub:'Not where you\'ve already been healed — where healing is still in progress.',
+   opts:[{t:'In my relationship with my own worth and value.',el:1,mod:1},{t:'In how I express and receive love.',el:3,mod:2},{t:'In reclaiming my voice and authentic expression.',el:2,mod:0},{t:'In releasing old stories about what I deserve.',el:0,mod:2}]}
+];
+
+const LEGACY_QS=[
+  {cat:'Your lasting mark',text:'If you could leave one thing the world would still reference in 50 years, what would it be?',sub:'Not what sounds impressive — what actually calls to you.',
+   opts:[{t:'A body of work — writing, art, ideas that keep giving.',el:2,mod:1},{t:'An institution or movement that outlasts me.',el:0,mod:0},{t:'Thousands of lives tangibly better because of what I built.',el:1,mod:1},{t:'A shift in how people see themselves or the world.',el:3,mod:0}]},
+  {cat:'How you want to be remembered',text:'At the end of your life, which of these feels most true to the version of yourself you\'re building toward?',sub:'Let yourself want what you actually want.',
+   opts:[{t:'Someone who created beauty and meaning.',el:2,mod:2},{t:'Someone who built something that truly lasted.',el:1,mod:1},{t:'Someone who transformed others\' lives.',el:3,mod:0},{t:'Someone who changed the rules of what\'s possible.',el:0,mod:0}]},
+  {cat:'Your contribution',text:'Which of these most resonates with how you want your work to land in the world?',sub:'The quality that feels most essentially yours.',
+   opts:[{t:'Clarity — I illuminated what others couldn\'t see.',el:2,mod:0},{t:'Devotion — I showed what it looks like to truly commit.',el:1,mod:2},{t:'Courage — I went first so others knew they could.',el:0,mod:1},{t:'Depth — I went where others wouldn\'t and brought back gold.',el:3,mod:1}]}
+];
+
+// Code archetypes
+const WEALTH_CODES={
+  1:{title:'The Sovereign Architect',sub:'Wealth through structure and earned authority',reading:'Your wealth is constructed, not attracted. Every structure you build with integrity compounds in ways impulsive moves never could. The world rewards your patience, precision and refusal to cut corners.',shadow:'Believing that slow means failing.',activation:'Commit to the long view. Stop apologising for building carefully.',invitation:'What is the one structure you\'ve been delaying? Begin it this week — not the whole thing, just the first stone.'},
+  2:{title:'The Magnetic Nurturer',sub:'Wealth through care, emotional safety and service',reading:'Every time you create a space where someone feels truly safe, seen or held, you activate your fortune code. Your care is the work — and the world desperately underpays it.',shadow:'Giving your gifts away because it doesn\'t feel like "real work."',activation:'Price your care as the rare skilled service it is.',invitation:'What would you offer if you truly believed your care was worth premium exchange?'},
+  3:{title:'The Golden Communicator',sub:'Wealth through words, ideas and connection',reading:'Your words are currency — always have been. Multiple income streams are not distraction, they are your native design. The ideas that feel ordinary to you are transformational to those who don\'t have your way of seeing.',shadow:'Self-censorship — the hesitation before sharing.',activation:'Share your actual thinking at the depth you hold it.',invitation:'What idea have you been sitting on? Share it at full volume this week.'},
+  4:{title:'The Visionary Pioneer',sub:'Wealth through bold initiation and first-mover energy',reading:'You were designed to go first. Your specific kind of early-mover energy opens doors that hesitation closes permanently. The fortune window for you is shortest — boldness earliest pays most.',shadow:'Spending your initiating energy on someone else\'s vision.',activation:'Move before the conditions are perfect.',invitation:'What bold financial move have you been postponing? Give it 48 hours.'},
+  5:{title:'The Creative Alchemist',sub:'Wealth through self-expression and joyful making',reading:'When your work feels like play, your income grows. Joy is your productivity multiplier, your quality indicator and your marketing all at once. People feel the aliveness in it.',shadow:'Waiting until it\'s perfect before it\'s public.',activation:'Create from genuine joy, not performance.',invitation:'What creative work have you been treating as a hobby? Give it prime time this week.'},
+  6:{title:'The Sacred Craftsperson',sub:'Wealth through devoted daily service and precision',reading:'Your fortune activates through consistency and craft — not a single breakthrough but a thousand small perfect acts compounding over time. You earn through reliability and the quiet authority of mastery.',shadow:'Undervaluing the unglamorous work.',activation:'One high-quality consistent action every single day.',invitation:'What is the one daily action that would compound your income over 90 days?'},
+  7:{title:'The Illuminated Teacher',sub:'Wealth through wisdom, philosophy and vision',reading:'Your wealth activates when you teach at the depth where you actually live. Every time you reduce your knowledge to make it more accessible, you shrink your income. Stop giving your real depth away for free.',shadow:'Giving away your deepest thinking in free content.',activation:'Teach at full depth without simplifying for comfort.',invitation:'What is your most advanced unpublished thinking? Package it.'},
+  8:{title:'The Transformational Healer',sub:'Wealth through depth work and regeneration',reading:'Your fortune lives in the territory most people avoid. You earn most when you help others cross thresholds they cannot cross alone. The block is almost always your own relationship with your power.',shadow:'Making yourself smaller so others feel safer.',activation:'Go to the depth you\'ve been avoiding.',invitation:'What transformation have you been avoiding in your own life first?'},
+  9:{title:'The Collective Catalyst',sub:'Wealth through community and collective vision',reading:'Your income multiplies inside genuine communities. You don\'t just participate — you catalyse them. The block: staying behind the scenes when your community is waiting for you to lead.',shadow:'Building for an audience instead of with a community.',activation:'Build genuine community around a real vision.',invitation:'Who are the three people you need to gather? Plan the gathering.'},
+  10:{title:'The Sovereign Strategist',sub:'Wealth through intelligent systems and multi-stream mastery',reading:'Your wealth code is activated by systems thinking. You are built for an architecture of income streams that work while you sleep. Design once, earn repeatedly.',shadow:'Spending energy building revenue instead of building the systems that generate it.',activation:'Build income architecture, not just income.',invitation:'What income stream could be systematised this week?'},
+  11:{title:'The Intuitive Bridge',sub:'Wealth through creative synthesis and invisible connection',reading:'Your most lucrative work often happens in the invisible — the synthesis, the integration, the spiritual or creative process that produces something others cannot replicate. The block: not charging for the translation work.',shadow:'Not understanding how rare your synthesis is.',activation:'Name and charge for the invisible translation work.',invitation:'What invisible work do you do that you\'ve never charged for?'},
+  12:{title:'The Embodied Sovereign',sub:'Wealth through presence, authenticity and magnetic authority',reading:'Your wealth code activates when you fully inhabit your authority and stop performing a version of yourself that feels easier to monetise. You magnetise through presence — not strategy.',shadow:'Disconnecting your physical, emotional and financial life.',activation:'Full embodied presence in your work and worth.',invitation:'What would you do differently this week if you believed your presence was the product?'}
+};
+
+const PURPOSE_CODES={
+  1:{title:'The Sovereign Pioneer',sub:'Purpose: to initiate, begin and make the path',reading:'Your soul\'s mission is to go first. Not because it\'s comfortable — because your specific kind of courage gives others permission. You are here to start things that need starting.',shadow:'Waiting for someone else to lead.',activation:'Move before the path is paved.',invitation:'What have you been waiting for permission to begin?'},
+  2:{title:'The Illuminated Builder',sub:'Purpose: to construct, ground and make real',reading:'Your soul came to turn vision into reality — to do the long grounded work of building something that actually exists in the world. Not in theory. As a thing people can touch.',shadow:'Being seduced by new ideas before the current one is finished.',activation:'Finish the current thing before opening the next door.',invitation:'What are you building that needs your full commitment right now?'},
+  3:{title:'The Sacred Communicator',sub:'Purpose: to translate, teach and connect minds',reading:'Your soul is a bridge. Between worlds, between ideas, between people who need to understand each other. Your purpose lives in the spaces between.',shadow:'Softening your truth for an easier audience.',activation:'Say the thing you\'ve been cushioning — once, at full volume.',invitation:'What truth have you been making more palatable than it needs to be?'},
+  4:{title:'The Ancestral Healer',sub:'Purpose: to heal lineage and transform inheritance',reading:'Your soul arrived carrying the thread of your lineage — the ancestral patterns that wanted to be healed through you. You heal what was never acknowledged.',shadow:'Confusing your healing work with your identity.',activation:'Name one pattern you are actively healing that came before you.',invitation:'What ancestral story are you writing a new ending for?'},
+  5:{title:'The Creative Visionary',sub:'Purpose: to create, express and make beauty real',reading:'Your soul\'s primary language is creative expression. Not as a hobby — as your medium of purpose. When you stop creating because it doesn\'t feel practical, you shut down your primary channel.',shadow:'Treating your creative work as less serious than "real" work.',activation:'Make the thing, without waiting for permission or an audience.',invitation:'What would you create this week purely for the joy of making it?'},
+  6:{title:'The Devoted Servant',sub:'Purpose: to refine, heal and perfect what is broken',reading:'Your soul is wired for the long work of improvement. Not perfectionism for its own sake, but devoted discernment — the ability to see exactly what needs refining.',shadow:'Believing your work is less important because it happens quietly.',activation:'Trust that devoted unglamorous work is the most real work.',invitation:'What needs your full, undivided, patient attention right now?'},
+  7:{title:'The Harmony Architect',sub:'Purpose: to create balance and make justice visible',reading:'Your soul is here to build fair, beautiful, balanced structures — in relationships, organisations, the world. Where others see conflict, you see negotiation.',shadow:'Using fairness as a reason to avoid making a decision.',activation:'Make the call you\'ve been deferring in the name of balance.',invitation:'Where in your life is there a conflict you\'re avoiding that is yours to resolve?'},
+  8:{title:'The Depth Keeper',sub:'Purpose: to transform, reveal and hold what others cannot',reading:'Your soul arrived to work in the territory most people avoid. Every time you go deeper than comfortable, you fulfil your purpose. Your presence in a room changes what\'s possible to say.',shadow:'Making yourself smaller so others feel safer.',activation:'Go to the depth that\'s being avoided in the room.',invitation:'What conversation have you been not having that would unlock something significant?'},
+  9:{title:'The Philosophical Explorer',sub:'Purpose: to expand, teach and stretch what\'s possible',reading:'Your soul is an explorer of truth. You are here to teach, philosophise and stretch the boundaries of what people believe is possible. When your life contracts to the familiar, your soul registers it.',shadow:'Confusing comfort with security.',activation:'Keep expanding, keep going further.',invitation:'What belief about what\'s possible are you carrying that is smaller than your actual capacity?'},
+  10:{title:'The Legacy Architect',sub:'Purpose: to build structures that outlast you',reading:'Your soul arrived to construct something that endures. Not a product launch — a legacy. The kind of contribution people reference after you\'re gone.',shadow:'Confusing activity with building.',activation:'Do the work today that the version of you in 20 years will be grateful for.',invitation:'What are you building that is meant to outlast you? Name it clearly.'},
+  11:{title:'The Collective Visionary',sub:'Purpose: to imagine and catalyse what hasn\'t existed yet',reading:'Your soul is ahead of its time as a lived experience. You see what could be built before the culture exists to support it. Your purpose involves community and the patient work of building the future.',shadow:'Waiting for the world to be ready.',activation:'Keep building anyway.',invitation:'What future are you trying to build that the present isn\'t ready for yet?'},
+  12:{title:'The Sacred Dissolver',sub:'Purpose: to dissolve, heal and serve what is invisible',reading:'Your soul arrived at the threshold between worlds. Your purpose involves spiritual service, the arts, healing work and the willingness to dissolve ego in service of something larger.',shadow:'Believing invisible work is less real.',activation:'Trust that the unseen work is often the most essential.',invitation:'What invisible work have you been doing that you\'ve never fully acknowledged as your purpose?'}
+};
+
+
+// Extended wealth question bank — randomly sample 5 per session
+const WEALTH_QS_BANK=[
+  {cat:'Your natural rhythm',text:'When money has flowed most freely, what was actually happening?',sub:'Think of a real moment — what was true?',
+   opts:[{t:'The work felt completely aligned — soul and income together.',el:3,mod:2},{t:'I was consistent and showing up every single day.',el:1,mod:1},{t:'I had a bold idea and moved on it before doubt arrived.',el:0,mod:0},{t:'I was connected to the right people at the right time.',el:2,mod:0}]},
+  {cat:'Your money block',text:'When abundance feels stuck, what is usually underneath it?',sub:'Be honest — this is your shadow.',
+   opts:[{t:'The work doesn\'t feel true — I\'m performing not being real.',el:3,mod:2},{t:'I\'m scattered — too many things, not finishing.',el:2,mod:2},{t:'I\'m waiting — for the right time, permission, conditions.',el:0,mod:1},{t:'I\'m undervaluing what I bring to the table.',el:1,mod:1}]},
+  {cat:'Your income style',text:'Which feels most like how you naturally want to earn?',sub:'Not what seems practical — what feels most like you.',
+   opts:[{t:'Through mastery — paid well for being excellent at one thing.',el:1,mod:1},{t:'Through multiple streams running in parallel.',el:2,mod:2},{t:'Through a community I\'ve built around something I believe in.',el:2,mod:0},{t:'Through transformational work — helping people through something real.',el:3,mod:0}]},
+  {cat:'Your wealth vision',text:'In your most honest moments, what does financial sovereignty look like?',sub:'Not impressive to others — sovereign to you.',
+   opts:[{t:'Freedom — enough to live exactly how I want.',el:0,mod:0},{t:'Security — knowing it\'s solid no matter what.',el:1,mod:1},{t:'Impact — wealth as a vehicle for something bigger.',el:3,mod:0},{t:'Flow — money moves because I\'m in alignment.',el:2,mod:2}]},
+  {cat:'Your wealth edge',text:'What one thing, if you truly did it, would change your financial picture most?',sub:'The thing you know and keep not doing.',
+   opts:[{t:'Charge what my work is actually worth.',el:0,mod:0},{t:'Launch the thing I\'ve been preparing forever.',el:0,mod:0},{t:'Stop giving my best thinking away free — package and price it.',el:2,mod:1},{t:'Get consistent — build daily habits and stop the feast/famine.',el:1,mod:2}]},
+  {cat:'Your money story',text:'Which sentence feels most true about your relationship with money right now?',sub:'Choose the one that actually describes where you are, not where you want to be.',
+   opts:[{t:'I know what I\'m capable of but I\'m not there yet.',el:0,mod:1},{t:'Money comes in waves — feast and famine, rarely steady.',el:3,mod:2},{t:'I earn reasonably well but haven\'t cracked my real code.',el:1,mod:2},{t:'I have a clear vision — I\'m building toward it.',el:0,mod:0}]},
+  {cat:'Your money relationship',text:'When you receive a significant financial opportunity, what is your first instinct?',sub:'Not what you think you should feel — what actually happens.',
+   opts:[{t:'Excitement — I move quickly and lean in.',el:0,mod:0},{t:'Caution — I want to think it through carefully.',el:1,mod:1},{t:'Ambivalence — part of me wants it, part of me sabotages.',el:3,mod:2},{t:'Analysis — I evaluate the details and check alignment.',el:2,mod:2}]},
+  {cat:'Your earning environment',text:'In which environment does your best earning happen?',sub:'Not ideal — actual.',
+   opts:[{t:'Alone — focused, uninterrupted, in my own world.',el:1,mod:1},{t:'In collaboration — energy from other people feeds my output.',el:2,mod:0},{t:'In nature or physical spaces — body and environment affect everything.',el:3,mod:1},{t:'On stage or visible — being watched brings out my best.',el:0,mod:0}]},
+  {cat:'Your wealth block',text:'Which of these has cost you money in the past?',sub:'Be specific — this is data not judgment.',
+   opts:[{t:'Pricing myself too low to be liked or to not lose the client.',el:1,mod:2},{t:'Starting too many things and not finishing any of them.',el:2,mod:2},{t:'Giving away my best work in free content instead of packaging it.',el:0,mod:1},{t:'Saying yes to misaligned work because I needed the money.',el:3,mod:2}]},
+  {cat:'Your abundance pattern',text:'When you look back at your highest-earning periods, what was always present?',sub:'The common thread across those times.',
+   opts:[{t:'Clarity about what I was offering and to whom.',el:2,mod:0},{t:'Deep belief in what I was doing — I felt called to it.',el:3,mod:1},{t:'Momentum — one thing led to another and I stayed in flow.',el:0,mod:2},{t:'Strong relationships — the right people were opening doors.',el:2,mod:0}]},
+];
+
+function getRandomQuestions(bank, n) {
+  const shuffled = [...bank].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, n);
+}
+
+const PURPOSE_QS_BANK=[
+  {cat:'Your natural gift',text:'What do people consistently come to you for — even when you\'re not offering it?',sub:'The thing that feels normal to you but extraordinary to others.',
+   opts:[{t:'Clarity — I help people see what\'s true and know their next move.',el:0,mod:2},{t:'Presence — people feel something shift when I hold space.',el:3,mod:1},{t:'Ideas — I make connections and spark something new.',el:2,mod:0},{t:'Results — I take vision and make it real.',el:1,mod:0}]},
+  {cat:'Your soul\'s growth edge',text:'What does your soul keep nudging you toward that still feels uncomfortable?',sub:'The thing you resist because it\'s not quite safe yet.',
+   opts:[{t:'Being more visible — stepping into a bigger public role.',el:0,mod:0},{t:'Letting go — releasing control and trusting.',el:3,mod:2},{t:'Going deeper — past surface into real transformation.',el:3,mod:1},{t:'Thinking bigger — expanding beyond what feels realistic.',el:0,mod:2}]},
+  {cat:'Your soul\'s work',text:'If your work was at its absolute best, what does it actually do?',sub:'Not the format — the real thing it does.',
+   opts:[{t:'Helps people understand themselves more deeply.',el:3,mod:2},{t:'Builds something tangible that lasts.',el:1,mod:1},{t:'Initiates change — moves people from stuck to moving.',el:0,mod:0},{t:'Connects people to each other and a bigger vision.',el:2,mod:0}]},
+  {cat:'Your soul\'s fuel',text:'What genuinely energises you in your work?',sub:'Not what should — what actually does.',
+   opts:[{t:'Creating something that didn\'t exist before.',el:0,mod:0},{t:'Deep connection with someone going through something real.',el:3,mod:1},{t:'Thinking — researching, connecting dots, solving complexity.',el:2,mod:2},{t:'Seeing tangible results and measurable impact.',el:1,mod:0}]},
+  {cat:'Your legacy',text:'What do you actually want to leave behind?',sub:'Not what sounds good. The real thing.',
+   opts:[{t:'A body of work people return to and are changed by.',el:2,mod:1},{t:'A changed world — a movement because I was here.',el:0,mod:0},{t:'Healed people — lives better because of my work.',el:3,mod:0},{t:'A built structure that outlasts me.',el:1,mod:1}]},
+  {cat:'Your purpose anchor',text:'When your life feels most meaningful, what is always present?',sub:'The common thread in your best moments.',
+   opts:[{t:'I\'m creating something — building, writing, making.',el:0,mod:0},{t:'I\'m in deep service — fully present for someone else\'s journey.',el:3,mod:1},{t:'I\'m at the frontier — exploring ideas or territory not yet mapped.',el:2,mod:0},{t:'I\'m completing something — the satisfaction of finishing.',el:1,mod:2}]},
+  {cat:'Your resistance',text:'What is the thing your purpose calls for that you keep avoiding?',sub:'The work that would matter most and that you keep postponing.',
+   opts:[{t:'Visibility — putting my real self in front of an audience.',el:0,mod:0},{t:'Depth — doing the real inner work not just the outer work.',el:3,mod:0},{t:'Commitment — choosing one direction and staying with it.',el:1,mod:1},{t:'Scale — allowing my work to reach more people than feels comfortable.',el:2,mod:2}]},
+  {cat:'Your impact',text:'If your work reached ten times as many people, what would change in the world?',sub:'Let yourself think big — this is data about your actual purpose.',
+   opts:[{t:'More people would understand themselves and make better decisions.',el:3,mod:2},{t:'More things of lasting beauty and meaning would exist.',el:2,mod:1},{t:'More people would be liberated from systems that were limiting them.',el:0,mod:0},{t:'More solid, functional, helpful structures would exist in the world.',el:1,mod:1}]},
+  {cat:'Your deepest why',text:'At the deepest level, why do you do the work you do?',sub:'Not the surface reason — the real one.',
+   opts:[{t:'Because the world genuinely needs it and no one else is doing it quite this way.',el:0,mod:2},{t:'Because it is the fullest expression of who I actually am.',el:2,mod:1},{t:'Because the suffering I see is real and I have something that helps.',el:3,mod:0},{t:'Because I want to leave something permanent and real behind.',el:1,mod:1}]},
+  {cat:'Your calling',text:'Which of these descriptions of a life\'s calling resonates most with yours?',sub:'The one that, when you read it, feels slightly dangerous in how true it is.',
+   opts:[{t:'I am here to begin the things that will change what\'s possible.',el:0,mod:0},{t:'I am here to finish the things that matter most.',el:1,mod:2},{t:'I am here to translate what exists in the invisible into what exists in the world.',el:3,mod:2},{t:'I am here to gather the people who are building the future.',el:2,mod:0}]},
+];
+
+// ── Quiz State ──
+const QS={
+  wealth:{qs:WEALTH_QS,answers:[],qIdx:0,started:false,done:false},
+  purpose:{qs:PURPOSE_QS,answers:[],qIdx:0,started:false,done:false},
+  soul:{qs:SOUL_CONTRACT_QS,answers:[],qIdx:0,started:false,done:false},
+  legacy:{qs:LEGACY_QS,answers:[],qIdx:0,started:false,done:false},
+};
+
+function calcCode(chartInputs,quizAnswers,qs){
+  // Chart-based scoring
+  const elScore=[0,0,0,0],modScore=[0,0,0];
+  const SIGN_EL=[0,1,2,3,0,1,2,3,0,1,2,3];
+  const SIGN_MOD=[0,1,2,0,1,2,0,1,2,0,1,2];
+  chartInputs.forEach(([signIdx,weight,houseNum])=>{
+    if(signIdx>=0){elScore[SIGN_EL[signIdx]]+=weight;modScore[SIGN_MOD[signIdx]]+=weight;}
+    if(houseNum!=null){const ht=[1,4,7,10].includes(houseNum)?0:[2,5,8,11].includes(houseNum)?1:2;modScore[ht]+=weight*0.5;}
+  });
+  // Quiz overlay
+  if(quizAnswers&&quizAnswers.length){
+    quizAnswers.forEach((ai,qi)=>{
+      if(ai==null||!qs[qi])return;
+      const o=qs[qi].opts[ai];
+      elScore[o.el]+=1;modScore[o.mod]+=1;
+    });
+  }
+  const domEl=elScore.indexOf(Math.max(...elScore));
+  const domMod=modScore.indexOf(Math.max(...modScore));
+  return(domEl*3+domMod)+1;
+}
+
+function getChartInputsWealth(c){
+  if(!c)return[];
+  const si=SIGNS.indexOf.bind(SIGNS);
+  return[
+    [c.moon.idx,4,c.moon.house],[c.pof.idx,3,c.pof.house],
+    [si(c.h2),2,null],[si(c.h8),2,null],[si(c.h11),2,null],
+    [c.jupiter.idx,2,c.jupiter.house],
+  ];
+}
+function getChartInputsPurpose(c){
+  if(!c)return[];
+  const si=SIGNS.indexOf.bind(SIGNS);
+  return[
+    [c.moon.idx,4,c.moon.house],[c.northNode.idx,3,c.northNode.house],
+    [c.mc.idx,3,null],[c.sun.idx,3,c.sun.house],[c.asc.idx,2,null],[c.pluto.idx,2,c.pluto.house],
+  ];
+}
+
+// Generic quiz renderer
+function startQuiz(type,containerId,nextFn){
+  // Randomise questions from bank each session
+  if(type==='wealth') QS[type].qs=getRandomQuestions(WEALTH_QS_BANK,5);
+  else if(type==='purpose') QS[type].qs=getRandomQuestions(PURPOSE_QS_BANK,5);
+  QS[type].qIdx=0;QS[type].answers=[];QS[type].started=true;
+  renderQuiz(type,containerId,nextFn);
+}
+
+function renderQuiz(type,containerId,nextFn){
+  var q=QS[type];var qs=q.qs;var idx=q.qIdx;var total=qs.length;
+  var question=qs[idx];
+  var pct=Math.round((idx+1)/total*100);
+  var sel=q.answers[idx];
+  var wrapper=document.getElementById(containerId);
+
+  var optsHtml='';
+  for(var i=0;i<question.opts.length;i++){
+    var isSel=(sel===i);
+    optsHtml+='<div class="opt'+(isSel?' sel':'')+'" data-action="opt" data-i="'+i+'">';
+    optsHtml+='<div class="opt-dot"></div>';
+    optsHtml+='<div><div class="opt-title">'+question.opts[i].t+'</div></div>';
+    optsHtml+='</div>';
+  }
+
+  var backBtnHtml=idx>0?'<button class="back-btn" data-action="back">← Back</button>':'';
+  var nextLabel=idx===total-1?'Reveal My Code ✦':'Continue →';
+  var nextDisabledAttr=sel==null?' disabled':'';
+
+  var h='<div style="margin-bottom:16px">';
+  h+='<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:5px">';
+  h+='<span>'+(idx+1)+' of '+total+'</span>';
+  h+='<span style="color:var(--gold)">'+question.cat+'</span>';
+  h+='</div>';
+  h+='<div style="height:2px;background:var(--border);border-radius:2px">';
+  h+='<div style="width:'+pct+'%;height:100%;background:linear-gradient(90deg,var(--gold-mid),var(--gold-bright));border-radius:2px;transition:width .4s"></div>';
+  h+='</div></div>';
+  h+='<div style="font-family:Cormorant Garamond,serif;font-size:20px;color:var(--text);font-style:italic;line-height:1.4;margin-bottom:5px">'+question.text+'</div>';
+  h+='<div style="font-size:11px;color:var(--text3);margin-bottom:16px">'+question.sub+'</div>';
+  h+='<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">'+optsHtml+'</div>';
+  h+='<div style="display:flex;gap:8px">'+backBtnHtml;
+  h+='<button class="next-btn" style="flex:1" data-action="next"'+nextDisabledAttr+'>'+nextLabel+'</button>';
+  h+='</div>';
+
+  wrapper.innerHTML=h;
+
+  // Attach event listeners directly - no inline onclick, no escaping issues
+  wrapper.querySelectorAll('[data-action="opt"]').forEach(function(el){
+    el.addEventListener('click',function(){
+      selectQuizOpt(type,parseInt(el.dataset.i),containerId,nextFn);
+    });
+  });
+  var backBtn=wrapper.querySelector('[data-action="back"]');
+  if(backBtn) backBtn.addEventListener('click',function(){ prevQuizQ(type,containerId,nextFn); });
+  var nextBtn=wrapper.querySelector('[data-action="next"]');
+  if(nextBtn) nextBtn.addEventListener('click',function(){ window[nextFn](type); });
+}
+
+function selectQuizOpt(type,i,containerId,nextFn){
+  QS[type].answers[QS[type].qIdx]=i;
+  renderQuiz(type,containerId,nextFn);
+}
+
+function prevQuizQ(type,containerId,nextFn){
+  if(QS[type].qIdx>0){QS[type].qIdx--;renderQuiz(type,containerId,nextFn);}
+}
+
+function advanceQuiz(type){
+  const q=QS[type];
+  if(q.qIdx<q.qs.length-1){q.qIdx++;renderQuiz(type,'quiz-'+type,'advanceQuiz');}
+  else{q.done=true;showCodeResult(type);}
+}
+
+function showCodeResult(type){
+  var c=S.chart;
+  var chartInputs=type==='wealth'?getChartInputsWealth(c):getChartInputsPurpose(c);
+  var codeNum=calcCode(chartInputs,QS[type].answers,QS[type].qs);
+  var codes=type==='wealth'?WEALTH_CODES:PURPOSE_CODES;
+  var code=codes[codeNum]||codes[1];
+  var gaps=type==='wealth'?WEALTH_GAPS:PURPOSE_GAPS;
+  var gapText=gaps[codeNum]||'';
+  var moonNote=c&&c.moon?' Your Moon in '+c.moon.sign+' holds the emotional key.':'';
+  var label=type==='wealth'?'Wealth':'Purpose';
+  var container=document.getElementById('quiz-'+type);
+
+  var h='';
+  h+='<div style="text-align:center;padding:20px 0 16px;border-bottom:0.5px solid var(--border);margin-bottom:16px">';
+  h+='<div style="font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">SVX '+label+' Code</div>';
+  h+='<div style="font-family:Cormorant Garamond,serif;font-size:72px;font-weight:300;color:var(--gold-bright);line-height:1;margin-bottom:4px">'+codeNum+'</div>';
+  h+='<div style="font-family:Cormorant Garamond,serif;font-size:24px;color:var(--text);font-style:italic;margin-bottom:5px">'+code.title+'</div>';
+  h+='<div style="font-size:11px;color:var(--gold)">'+code.sub+'</div>';
+  h+='</div>';
+  h+='<div class="reading-block card"><div class="rb-label">Your '+type+' reading</div><div class="rb-text">'+code.reading+'</div></div>';
+  h+='<div class="shadow-block"><div class="sh-label">Shadow to clear</div><div class="sh-text">'+code.shadow+'</div></div>';
+  h+='<div class="activation-block"><div class="ac-label">Activation</div><div class="ac-text">'+code.activation+'</div></div>';
+  h+='<div class="invitation-block"><div class="inv-label">Soul invitation</div><div class="inv-text">'+code.invitation+moonNote+'</div></div>';
+  h+='<div class="reading-block card" style="margin-top:10px"><div class="rb-label">The gap</div><div class="rb-text">'+gapText+'</div></div>';
+  h+='<button class="btn-outline" style="width:100%;margin-top:8px" data-action="retake">Retake quiz</button>';
+
+  container.innerHTML=h;
+  var retakeBtn=container.querySelector('[data-action="retake"]');
+  if(retakeBtn) retakeBtn.addEventListener('click',function(){ retakeQuiz(type); });
+}
+function retakeQuiz(type){
+  if(type==='wealth') QS[type].qs=getRandomQuestions(WEALTH_QS_BANK,5);
+  else if(type==='purpose') QS[type].qs=getRandomQuestions(PURPOSE_QS_BANK,5);
+  QS[type].answers=[];QS[type].qIdx=0;QS[type].done=false;
+  renderQuiz(type,'quiz-'+type,'advanceQuiz');
+}
+
+function showSoulResult(type){
+  const codeNum=calcCode([],QS[type].answers,QS[type].qs);
+  const c=S.chart;
+  const labels={soul:'Soul Contract',legacy:'Legacy'};
+  const shadows={soul:{1:'Giving without receiving.',2:'Seeking validation before trusting yourself.',3:'Attracting intensity then retreating.',4:'Holding on to completed contracts.'},legacy:{1:'Confusing visibility with vanity.',2:'Perfectionism as a reason to not finish.',3:'Doing transformational work without doing your own first.',4:'Building for others\' approval.'}};
+  const activations={soul:{1:'Receive something fully this week.',2:'Make one decision based only on your own knowing.',3:'Stay in one depth conversation longer than feels comfortable.',4:'Complete something you\'ve been hanging onto.'},legacy:{1:'Create something this week purely for your own satisfaction.',2:'Ship the imperfect version.',3:'Do the personal work before offering it to others.',4:'Build one thing that doesn\'t require your active presence to function.'}};
+  const readings={soul:{1:'Your soul contracts in this lifetime are learning you to give and receive in balance.',2:'Your deepest soul agreements are teaching you that you are the authority you\'ve been seeking.',3:'Your soul contracts are teaching you that depth is safer than you believe.',4:'Your karmic thread is about completing what was left unfinished — so you can begin what\'s truly yours.'},legacy:{1:'Visibility is not vanity for you — it is service. Being seen is part of the work.',2:'Your legacy is in the finishing, not just the beginning. What you complete matters.',3:'Your legacy is most powerful when your outer work matches your inner work.',4:'The mark you leave will be in systems and structures that work without you.'}};
+
+  const n=((codeNum-1)%4)+1;
+  document.getElementById('quiz-'+type).innerHTML=`
+    <div style="text-align:center;padding:16px 0;border-bottom:0.5px solid var(--border);margin-bottom:14px">
+      <div style="font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">SVX ${labels[type]}</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text);font-style:italic;margin-bottom:5px">${labels[type]} Code ${n}</div>
+    </div>
+    <div class="reading-block card"><div class="rb-label">Your reading</div><div class="rb-text">${readings[type][n]||readings[type][1]}</div></div>
+    <div class="shadow-block"><div class="sh-label">Shadow</div><div class="sh-text">${shadows[type][n]||shadows[type][1]}</div></div>
+    <div class="activation-block"><div class="ac-label">Activation</div><div class="ac-text">${activations[type][n]||activations[type][1]}</div></div>
+    <button class="btn-outline" style="width:100%;margin-top:8px" onclick="retakeSoulQuiz('${type}')">Retake</button>`;
+  var rsb=document.getElementById('quiz-'+type).querySelector('[data-action="retake-soul"]');
+  if(rsb) rsb.addEventListener('click',function(){ retakeSoulQuiz(rsb.dataset.type); });
+}
+
+function retakeSoulQuiz(type){
+  QS[type].answers=[];QS[type].qIdx=0;QS[type].done=false;
+  renderQuiz(type,'quiz-'+type,'advanceSoulQuiz');
+}
+
+function advanceSoulQuiz(type){
+  const q=QS[type];
+  if(q.qIdx<q.qs.length-1){q.qIdx++;renderQuiz(type,'quiz-'+type,'advanceSoulQuiz');}
+  else{q.done=true;showSoulResult(type);}
+}
+
+// ============================================================
+// BUILD PURPOSE CODE SCREEN
+// ============================================================
+function buildPurposeCode(){
+  const c=S.chart,b=S.birth;
+  document.getElementById('code-no-chart').style.display='none';
+  document.getElementById('code-content').style.display='block';
+  if(b&&b.name)document.getElementById('code-head').textContent=b.name+"'s sovereign blueprint";
+  // Initialise purpose quiz with random questions
+  startQuiz('purpose','quiz-purpose','advanceQuiz');
+  // Initialise soul contracts quiz
+  startQuiz('soul','quiz-soul','advanceSoulQuiz');
+  // Initialise legacy quiz
+  startQuiz('legacy','quiz-legacy','advanceSoulQuiz');
+  // AI presets
+  if(c){
+    document.getElementById('purpose-presets').innerHTML=[
+      {l:'Soul purpose',q:`What is my soul's purpose based on my Moon in ${c.moon.sign} and North Node in ${c.northNode.sign}?`},
+      {l:'Growth edge',q:`My North Node is in ${c.northNode.sign} ${c.northNode.house}${ord(c.northNode.house)} house. What is my soul's growth edge?`},
+      {l:'My legacy',q:`With my Midheaven in ${c.mc.sign}, what is my public legacy path?`},
+    ].map(p=>`<button class="preset-btn" onclick="document.getElementById('purpose-prompt').value=\`${p.q}\`">${p.l}</button>`).join('');
+  }
+}
+
+// ============================================================
+// BUILD WEALTH SCREEN
+// ============================================================
+function buildWealth(){
+  const c=S.chart;
+  document.getElementById('wealth-no-chart').style.display='none';
+  document.getElementById('wealth-content').style.display='block';
+  // Initialise wealth quiz with random questions
+  startQuiz('wealth','quiz-wealth','advanceQuiz');
+  // AI presets
+  if(c){
+    document.getElementById('wealth-presets').innerHTML=[
+      {l:'Income channel',q:`With my Moon in ${c.moon.sign} and Part of Fortune in ${c.pof.sign}, what is my primary income channel?`},
+      {l:'Wealth blocks',q:`What are my deepest wealth blocks based on my chart?`},
+      {l:'Full wealth code',q:`Give me my complete wealth code reading based on my chart.`},
+    ].map(p=>`<button class="preset-btn" onclick="document.getElementById('wealth-prompt').value=\`${p.q}\`">${p.l}</button>`).join('');
+  }
+}
+
+// ============================================================
+// BUILD LUCKY DAYS — no methodology, just dates + actions
+// ============================================================
+function buildLucky(){
+  const c=S.chart;
+  document.getElementById('lucky-no-chart').style.display='none';
+  document.getElementById('lucky-content').style.display='block';
+  const note=document.getElementById('lucky-note');
+  if(note&&c){
+    note.innerHTML=`<strong style="font-size:9px;letter-spacing:1.5px;color:var(--gold)">YOUR FORTUNE WINDOWS ✦</strong><br/>Personalised to your chart — key dates and what to do on each one.`;
+  }
+  if(c) renderFortuneCalendar(c);
+  if(c) renderMoonNote(c);
+}
+
+function buildFreqLabel(){ /* frequencies removed */ }
+
+// ============================================================
+// FREQ PLAYER
+// ============================================================
+function playF(id){ /* sound library removed */ }
+
+// ============================================================
+// CLAUDE AI
+// ============================================================
+const SYS=`You are SVX — a celestial soul guide. Warm, modern, grounded. No astrology jargon. Sound like the wisest most tuned-in friend. Structure: soul insight → practical application → soul invitation. 200-320 words. Never mention astrologers, calculations or methodology.`;
+
+async function askClaude(type){
+  const c=S.chart,b=S.birth;
+  const pEl=document.getElementById(type+'-prompt');
+  const oEl=document.getElementById(type+'-out');
+  const rEl=document.getElementById(type+'-resp');
+  const btn=document.getElementById(type+'-btn');
+  const prompt=pEl.value.trim();
+  if(!prompt){pEl.style.borderColor='var(--gold-warm)';setTimeout(()=>pEl.style.borderColor='',1500);return;}
+
+  let ctx='';
+  if(c){
+    ctx=`\n\nChart (calculated):\nSun:${c.sun.sign} ${c.sun.house}${ord(c.sun.house)}\nMoon:${c.moon.sign} ${c.moon.house}${ord(c.moon.house)}\nASC:${c.asc.sign}\nMC:${c.mc.sign}\nVenus:${c.venus.sign}\nMars:${c.mars.sign}\nJupiter:${c.jupiter.sign} ${c.jupiter.house}${ord(c.jupiter.house)}\nSaturn:${c.saturn.sign}\nPluto:${c.pluto.sign}\nNorth Node:${c.northNode.sign} ${c.northNode.house}${ord(c.northNode.house)}\nPart of Fortune:${c.pof.sign} ${c.pof.house}${ord(c.pof.house)}${b&&b.name?'\nName:'+b.name:''}`;
+  }
+
+  oEl.classList.add('on');
+  rEl.innerHTML='<div class="thinking">SVX is reading your blueprint <span class="dots"><span></span><span></span><span></span></span></div>';
+  btn.disabled=true;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS+ctx,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await res.json();
+    rEl.textContent=data.content?.[0]?.text||'SVX is momentarily unavailable.';
+  }catch(e){rEl.textContent='SVX couldn\'t connect right now.';}
+  btn.disabled=false;
+}
+
+
+// ============================================================
+// FORTUNE CALENDAR — personalised aspects engine
+// ============================================================
+
+// Aspect types and orbs
+const ASPECTS=[
+  {name:'Conjunction',angle:0,orb:8,type:'peak',symbol:'☌'},
+  {name:'Trine',angle:120,orb:6,type:'peak',symbol:'△'},
+  {name:'Sextile',angle:60,orb:4,type:'strong',symbol:'✶'},
+  {name:'Opposition',angle:180,orb:6,type:'tension',symbol:'☍'},
+  {name:'Square',angle:90,orb:5,type:'tension',symbol:'□'},
+];
+
+function aspectBetween(lon1,lon2){
+  const diff=Math.abs(n360(lon1-lon2));
+  const d=diff>180?360-diff:diff;
+  for(const a of ASPECTS){
+    if(Math.abs(d-a.angle)<=a.orb)
+      return{...a,exactness:1-Math.abs(d-a.angle)/a.orb};
+  }
+  return null;
+}
+
+// Sun longitude for a given JD (fast)
+function sunLonJD(jd){
+  const T=(jd-2451545)/36525;
+  const L0=n360(280.46646+36000.76983*T);
+  const Ms=d2r(n360(357.52911+35999.05029*T-0.0001537*T*T));
+  const C=(1.914602-0.004817*T)*Math.sin(Ms)+(0.019993-0.000101*T)*Math.sin(2*Ms)+0.000289*Math.sin(3*Ms);
+  return n360(L0+C);
+}
+
+// PoF from transit Sun and natal Moon/ASC
+function transitPoF(sunLon,natalMoon,natalASC){
+  // Simplified: transit PoF ≈ natalASC + transit Moon - transit Sun
+  // For fortune windows we use natal PoF aspects to transiting points
+  return n360(natalASC+natalMoon-sunLon);
+}
+
+// Moon longitude for a given JD
+function moonLonJD(jd){
+  const T=(jd-2451545)/36525;
+  return calcMoon(T);
+}
+
+function buildFortuneCalendar(chart){
+  const today=new Date();
+  const windows=[];
+
+  for(let dayOffset=0;dayOffset<35;dayOffset++){
+    const d=new Date(today);
+    d.setDate(today.getDate()+dayOffset);
+    const yr=d.getFullYear(),mo=d.getMonth()+1,dy=d.getDate();
+    const jd=calcJD(yr,mo,dy,12);
+
+    // Transiting Moon
+    const tMoon=moonLonJD(jd);
+    // Transiting Sun  
+    const tSun=sunLonJD(jd);
+    // Transit PoF (simplified)
+    const tPoF=n360(chart.asc.idx*30+chart.asc.deg%30+tMoon-tSun);
+
+    // Check aspects: transiting Moon/PoF to natal Moon and natal PoF
+    const checks=[
+      {from:'Transit Moon',fromLon:tMoon,to:'Natal Moon',toLon:chart.moon.idx*30+parseFloat(chart.moon.deg)},
+      {from:'Transit Moon',fromLon:tMoon,to:'Natal PoF',toLon:chart.pof.idx*30+parseFloat(chart.pof.deg)},
+      {from:'Transit PoF',fromLon:tPoF,to:'Natal Moon',toLon:chart.moon.idx*30+parseFloat(chart.moon.deg)},
+      {from:'Transit PoF',fromLon:tPoF,to:'Natal PoF',toLon:chart.pof.idx*30+parseFloat(chart.pof.deg)},
+    ];
+
+    const hits=[];
+    for(const c of checks){
+      const asp=aspectBetween(c.fromLon,c.toLon);
+      if(asp)hits.push({...asp,from:c.from,to:c.to,exactness:asp.exactness});
+    }
+
+    if(hits.length>0){
+      // Score: peak aspects score higher, exact aspects score higher
+      const score=hits.reduce((s,h)=>{
+        const base=h.type==='peak'?3:h.type==='strong'?2:1;
+        return s+base*h.exactness;
+      },0);
+      const bestHit=hits.sort((a,b)=>b.exactness-a.exactness)[0];
+      const label=dayOffset===0?'Today':dayOffset===1?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+      const moonSign=SIGNS[Math.floor(n360(tMoon)/30)];
+      windows.push({date:d,label,score,type:bestHit.type,aspect:bestHit.name,symbol:bestHit.symbol,from:bestHit.from,to:bestHit.to,moonSign,dayOffset});
+    }
+  }
+
+  return windows.sort((a,b)=>b.score-a.score).slice(0,12).sort((a,b)=>a.dayOffset-b.dayOffset);
+}
+
+const FORTUNE_ACTIONS={
+  peak:{
+    conjunction:"High-resonance alignment. Move on your most important financial intention today. Make the ask, send the proposal, initiate the venture.",
+    trine:"Natural flow and ease. Opportunities arrive without force. Stay open, say yes to aligned invitations, let things move.",
+    default:"Peak window. Act on what matters most. The energy supports bold, intentional moves."
+  },
+  strong:{
+    sextile:"Supportive energy that rewards effort. A good day for outreach, conversations, visible work and putting your ideas into the world.",
+    default:"A window of support. Good for decisions, conversations and making yourself visible."
+  },
+  tension:{
+    opposition:'Tension between inner knowing and external circumstances. Use friction as information. Pause and reflect rather than act.',
+        square:'Dynamic tension. Frustration signals important things to address. Do not launch today — resolve first.',
+    default:'A tension day. Use for inner work, clearing blocks and honest self-assessment rather than external action.'
+  }
+};
+
+function getFortuneAction(type,aspectName){
+  var key=type==='peak'?aspectName.toLowerCase():'';
+  return FORTUNE_ACTIONS[type][key]||FORTUNE_ACTIONS[type].default||'';
+}
+
+function renderFortuneCalendar(chart){
+  var windows=buildFortuneCalendar(chart);
+  var container=document.getElementById('fortune-windows');
+  if(!container)return;
+
+  if(!windows.length){
+    container.innerHTML='<div style="font-size:13px;color:var(--text3);padding:8px 0">No significant windows in the next 35 days.</div>';
+    return;
+  }
+
+  var html='';
+  for(var wi=0;wi<windows.length;wi++){
+    var w=windows[wi];
+    var isPeak=w.type==='peak';
+    var badgeClass=isPeak?'lbadge peak':w.type==='strong'?'lbadge':'lbadge dim';
+    var badgeText=isPeak?'✦✦ Peak window':w.type==='strong'?'✦ Supportive':'~ Work with tension';
+    var dotClass='adot'+(isPeak?' peak':w.type==='tension'?' low':'');
+    var action=getFortuneAction(w.type,w.aspect);
+    html+='<div class="al">';
+    html+='<div class="'+dotClass+'"></div>';
+    html+='<div>';
+    html+='<div class="atitle">'+w.label+' · Moon in '+w.moonSign+'</div>';
+    html+='<div style="font-size:10px;color:var(--gold);margin:2px 0">'+w.symbol+' '+w.aspect+' — '+w.from+' to '+w.to+'</div>';
+    html+='<div class="adesc">'+action+'</div>';
+    html+='<span class="'+badgeClass+'">'+badgeText+'</span>';
+    html+='</div></div>';
+  }
+  container.innerHTML=html;
+}
+
+// Personalised moon note for money flow screen
+
+const MOON_MONEY_NOTES={
+  Aries:"With your Moon in Aries, peak Moon phases hit you with urgency and drive. Use that fire on New and Full Moons. Watch out for impulsive financial decisions on tension days.",
+  Taurus:"Your Taurus Moon means Full Moons feel grounding and productive for money. Waning phases can trigger scarcity fears. New Moons are your most powerful intention-setting time.",
+  Gemini:"Gemini Moon means your money flow is directly tied to communication and connection. Waxing phases are ideal for pitches and conversations. Full Moons can scatter your focus.",
+  Cancer:"Your Cancer Moon makes you highly sensitive to lunar cycles more than most. New Moons feel like personal resets. Full Moons can be emotionally overwhelming. Give yourself extra rest at Dark Moon.",
+  Leo:"Leo Moon means Full Moons energise your visibility and abundance. This is your peak performance and earning window. New Moons feel more private — use them for setting intentions around self-worth.",
+  Virgo:"Virgo Moon means you work best financially during waxing phases when there is clear progress to measure. Full Moons can trigger perfectionism. Waning phases are good for clearing financial clutter.",
+  Libra:"Libra Moon makes partnerships and collaboration especially potent at Full Moons. Tension phases can create financial indecision. New Moons are good for making the financial commitments you have been postponing.",
+  Scorpio:"Scorpio Moon means Full Moons hit you deeply — transformations, completions, financial realisations. Dark Moon is powerful for releasing old money stories. Tension days: do not make financial moves out of fear.",
+  Sagittarius:"Sagittarius Moon means you thrive financially when your work has meaning and vision. Waxing phases fuel expansion. Waning phases can feel restrictive — use them for planning rather than resisting.",
+  Capricorn:"Capricorn Moon is one of the most financially disciplined placements. Waxing phases are ideal for building. Full Moons bring recognition. Dark Moons trigger your deepest productivity if you let them.",
+  Aquarius:"Aquarius Moon means community and collective action drive your financial peaks. New Moons are powerful for innovative ideas and new income strategies. Opposition and square days can feel isolating — reach out.",
+  Pisces:"Pisces Moon means your finances are deeply tied to your emotional and spiritual state. Full Moons can feel overwhelming. New Moons in water signs are your most powerful. Tension days: trust the process."
+};
+
+function renderMoonNote(chart){
+  const el=document.getElementById('personalised-moon-note');
+  const text=document.getElementById('moon-note-text');
+  if(el&&text&&chart&&chart.moon){
+    el.style.display='block';
+    text.textContent=MOON_MONEY_NOTES[chart.moon.sign]||'';
+  }
+}
+
+const WEALTH_GAPS={"1": "The gap between Code 1 and where you are right now is usually one thing: you're building something excellent and charging far too little for it. The authority is there. The price tag hasn't caught up yet.", "2": "The gap for Code 2 is almost always the same: you've made yourself so available that you've made yourself ordinary. Scarcity of access creates value. The work is to become less easy to reach \u2014 not less caring.", "3": "The gap is usually between the depth you hold privately and what you actually publish or charge for. Your real ideas \u2014 the ones that scare you slightly \u2014 are the income. Everything else is warm-up.", "4": "The gap for Code 4 is the gap between the vision you hold and the first concrete step. You're brilliant at seeing what's possible but hesitant to commit to one direction. The money is in the commitment.", "5": "The gap is almost always between the creative work you do for love and what you permit yourself to charge. The joy you feel making it is not evidence it's worth less \u2014 it's evidence you've found your channel.", "6": "The gap is in the belief that consistent unglamorous work isn't 'enough.' You keep looking for the breakthrough when the breakthrough is already happening \u2014 in the daily compounding you don't credit yourself for.", "7": "The gap is what you give away versus what you charge for. Your most valuable thinking goes into free content while the surface stuff is packaged and sold. Invert this. The depth is the product.", "8": "The gap for Code 8 is almost always your own comfort with receiving at scale. You can facilitate transformation for others but deflect abundance for yourself. The block is not a market problem \u2014 it's a receiving one.", "9": "The gap is between being in the community and leading it. You're often the person who catalyses everything but takes no credit, charges nothing and stays in the background. Step forward. Name what you've built.", "10": "The gap is time spent in the work versus time spent building the systems. You're constantly earning but rarely building the structures that earn passively. One week of systems-thinking can free years of your time.", "11": "The gap is in the naming. The work you do is genuinely rare but you haven't named it in a way that makes it legible and therefore purchasable. Name the thing. Give it a price. Let people find it.", "12": "The gap is between your natural magnetism and your deliberate presence. You have an extraordinary effect on people but often don't show up consistently enough for that effect to compound into income."};
+const PURPOSE_GAPS={"1": "The gap between Code 1 and your current life is the gap between the initiator you are and the initiator you're allowing yourself to be. Something is waiting to be begun by you specifically. The only question is when you'll stop letting other people go first.", "2": "The gap is between the vision you're holding and the tangible form it's taken so far. The builder's gap is always the same: not enough things finished. Your purpose activates in the completion, not the concept.", "3": "The gap is what you haven't yet said publicly at the depth you hold it privately. Your real purpose is in the unfiltered version of your thinking \u2014 the direct, unpolluted expression that you keep softening for an audience.", "4": "The gap is between the healing you've done and the healing you're still holding onto as identity. When the wound becomes the entire story rather than the origin story, the purpose gets stuck. The gap closes when you become the ancestor you needed.", "5": "The gap is between the creative work you're doing and the creative work you're here to do. Something you haven't made yet is waiting. The gap is almost always courage \u2014 the willingness to make the real thing.", "6": "The gap is between the service you offer and the full depth of what that service is in the world. You're doing the work but you're not yet letting yourself understand the scale of what it means to the people it reaches.", "7": "The gap is in the decision you keep deferring in the name of fairness. Your purpose requires you to choose \u2014 a direction, a partner, a position \u2014 and you keep keeping all options open. The gap closes when you commit.", "8": "The gap is between the depth you can hold and the depth you're currently offering. You're working near the surface when your purpose lives much deeper. The real work \u2014 and the real impact \u2014 is further down.", "9": "The gap is between the philosophy you hold and the people who need to hear it. Your purpose requires transmission \u2014 teaching, writing, speaking \u2014 at a scale you haven't yet claimed. The gap closes when you stop waiting to be more ready.", "10": "The gap is between the work you're doing and the legacy you're building. Activity and legacy are not the same thing. The gap closes when you start doing less but meaning more \u2014 when each action is chosen for its permanence.", "11": "The gap is between the future you see and the steps you're taking today toward it. You're ahead of your time in your vision and sometimes behind yourself in your actions. The gap closes when today's choices match the future you're holding.", "12": "The gap is between the invisible work you're doing and the value you're placing on it. You're often doing your deepest purpose work in the spaces where nothing seems to be happening. The gap closes when you trust that."};
+
+// ============================================================
+// INIT
+// ============================================================
+// ============================================================
+// INIT — wrapped in DOMContentLoaded
+// ============================================================
+document.addEventListener('DOMContentLoaded', function(){
+  checkAccess();
+  updateTodayDate();
+  renderSoulTherapy();
+  updateDailyNoteLevel1();
+});
+
+function updateTodayDate(){
+  const now = new Date();
+  const utcYear = now.getUTCFullYear();
+  const utcMonth = now.getUTCMonth();
+  const utcDay = now.getUTCDate();
+  const utcDayOfWeek = now.getUTCDay();
+
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const dayNamesFull = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const monthNamesShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  const dayShort = dayNames[utcDayOfWeek];
+  const dayFull = dayNamesFull[utcDayOfWeek];
+  const month = monthNames[utcMonth];
+  const monthShort = monthNamesShort[utcMonth];
+
+  // Moon phase approximation (UTC)
+  const jdNow = calcJD(utcYear, utcMonth+1, utcDay, 12);
+  const moonAge = ((jdNow - 2451550.1) % 29.530588) < 0 
+    ? ((jdNow - 2451550.1) % 29.530588) + 29.530588 
+    : ((jdNow - 2451550.1) % 29.530588);
+  
+  let moonPhaseName, moonEmoji;
+  if(moonAge < 1.85) { moonPhaseName='New Moon'; moonEmoji='🌑'; }
+  else if(moonAge < 7.38) { moonPhaseName='Waxing Crescent'; moonEmoji='🌒'; }
+  else if(moonAge < 9.22) { moonPhaseName='First Quarter'; moonEmoji='🌓'; }
+  else if(moonAge < 14.77) { moonPhaseName='Waxing Gibbous'; moonEmoji='🌔'; }
+  else if(moonAge < 16.61) { moonPhaseName='Full Moon'; moonEmoji='🌕'; }
+  else if(moonAge < 22.15) { moonPhaseName='Waning Gibbous'; moonEmoji='🌖'; }
+  else if(moonAge < 23.99) { moonPhaseName='Last Quarter'; moonEmoji='🌗'; }
+  else if(moonAge < 29.53) { moonPhaseName='Waning Crescent'; moonEmoji='🌘'; }
+  else { moonPhaseName='New Moon'; moonEmoji='🌑'; }
+
+  // Moon sign approximation
+  const moonLonToday = calcMoon((jdNow - 2451545)/36525);
+  const moonSignToday = lonToSign(moonLonToday);
+
+  // Tomorrow's phase — look 1 day ahead
+  const jdTomorrow = calcJD(utcYear, utcMonth+1, utcDay+1, 12);
+  const moonAgeTomorrow = ((jdTomorrow - 2451550.1) % 29.530588 + 29.530588) % 29.530588;
+  let tomorrowPhaseName;
+  if(moonAgeTomorrow < 1.85)       tomorrowPhaseName='New Moon';
+  else if(moonAgeTomorrow < 7.38)  tomorrowPhaseName='Waxing Crescent';
+  else if(moonAgeTomorrow < 9.22)  tomorrowPhaseName='First Quarter';
+  else if(moonAgeTomorrow < 14.77) tomorrowPhaseName='Waxing Gibbous';
+  else if(moonAgeTomorrow < 16.61) tomorrowPhaseName='Full Moon';
+  else if(moonAgeTomorrow < 22.15) tomorrowPhaseName='Waning Gibbous';
+  else if(moonAgeTomorrow < 23.99) tomorrowPhaseName='Last Quarter';
+  else                              tomorrowPhaseName='Waning Crescent';
+
+  // Moon sign tomorrow
+  const moonLonTomorrow = calcMoon((jdTomorrow - 2451545)/36525);
+  const moonSignTomorrow = lonToSign(moonLonTomorrow);
+
+  // Illumination %
+  const illumination = Math.round(50*(1-Math.cos(moonAge/29.530588*2*Math.PI)));
+  const cycleDay = Math.round(moonAge)+1;
+
+  // Next event label
+  var dayNamesNext = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var tomorrowDayShort = dayNamesNext[(utcDayOfWeek+1)%7];
+  var tomorrowDayNum = utcDay+1;
+  var nextEventStr;
+  if(tomorrowPhaseName !== moonPhaseName){
+    nextEventStr = tomorrowPhaseName+' tomorrow '+tomorrowDayShort+' '+tomorrowDayNum+' '+monthShort;
+  } else if(moonSignToday.sign !== moonSignTomorrow.sign){
+    nextEventStr = 'Moon enters '+moonSignTomorrow.sign+' tomorrow';
+  } else {
+    nextEventStr = moonPhaseName+' phase · Day '+cycleDay+' of cycle';
+  }
+
+  var SKY_READINGS = {
+    'New Moon':        'The new cycle begins today. Intention has real power right now — what you decide to move toward in the next few hours carries the full energy of this lunation behind it. This is not a day for grand action; it is a day for clarity of direction.',
+    'Waxing Crescent': 'The first light of the new cycle. Early momentum is available — take one visible step on what you set in motion at the New Moon. The resistance you feel is normal; it is the friction of beginning. Move anyway.',
+    'First Quarter':   'The first real test of the cycle. Whatever you started is now meeting the world, and the world is pushing back. This is not a sign to stop — it is the signal that you are actually in the game. Channel the friction into decisive action.',
+    'Waxing Gibbous':  'The cycle is building toward its peak. Refine, follow up, stay the course. This is the phase of almost — trust the process and resist the urge to abandon what is quietly gathering momentum beneath the surface.',
+    'Full Moon':       'The cycle reaches its peak today. What you set in motion is now visible — to you and to others. Receive what has arrived. Acknowledge what has been built. And look honestly at what the light is also illuminating that you would prefer to ignore.',
+    'Waning Gibbous':  'The peak has passed and the cycle turns inward. Share, teach and integrate rather than launch. What did the full moon illuminate? Now is the time to work with what you found.',
+    'Last Quarter':    'The cycle is asking for release. Something that served its purpose is ready to be let go. This is not failure — it is completion. What are you still holding past its natural end?',
+    'Waning Crescent': 'The final quiet before the new. Rest, restore, do not force. The work of this phase is internal — composting the old cycle so the soil is ready for what comes next.'
+  };
+
+  var SOUL_INVITES = {
+    'New Moon':        'Set one intention you are genuinely afraid of',
+    'Waxing Crescent': 'Take the first step before you feel ready',
+    'First Quarter':   'Move toward the friction rather than away from it',
+    'Waxing Gibbous':  'Trust the work even when you cannot yet see the result',
+    'Full Moon':       'Receive what has arrived without immediately reaching for more',
+    'Waning Gibbous':  'Share what you have learned — it is ready to leave you',
+    'Last Quarter':    'Name something you are willing to release today',
+    'Waning Crescent': 'Give yourself full permission to rest without guilt'
+  };
+
+  // Update header pill
+  const pillText = document.getElementById('live-date-text');
+  if(pillText) pillText.textContent = dayShort+' '+utcDay+' '+monthShort+' '+utcYear+' · '+moonPhaseName+' · Moon in '+moonSignToday.sign;
+
+  // Update today card header
+  const todayCt = document.getElementById('today-ct-date');
+  if(todayCt) todayCt.textContent = 'Today · '+dayFull+' '+utcDay+' '+month+' '+utcYear;
+
+  // Populate the gold card
+  var el;
+  el = document.getElementById('today-moon-emoji');   if(el) el.textContent = moonEmoji;
+  el = document.getElementById('today-moon-title');   if(el) el.textContent = moonPhaseName+' in '+moonSignToday.sign;
+  el = document.getElementById('today-moon-detail');  if(el) el.textContent = 'Moon at '+moonSignToday.deg+'° '+moonSignToday.sign+' · '+illumination+'% illuminated · Day '+cycleDay;
+  el = document.getElementById('today-moon-next');    if(el) el.textContent = nextEventStr;
+  el = document.getElementById('today-sky-reading');  if(el) el.textContent = SKY_READINGS[moonPhaseName] || '';
+  el = document.getElementById('today-soul-invite');  if(el) el.textContent = 'Today’s soul invitation: '+(SOUL_INVITES[moonPhaseName] || 'Be present with what is');
+
+  // Update lucky day level 1 insight with today's moon info
+  const l1LuckyTitle = document.getElementById('l1-lucky-title');
+  const l1LuckyText = document.getElementById('l1-lucky-text');
+  if(l1LuckyTitle) l1LuckyTitle.textContent = 'Moon in '+moonSignToday.sign+' — '+moonPhaseName;
+
+  const luckyTexts = {
+    'New Moon': "New Moon energy is the strongest intention-setting signal of the month. Plant bold financial and creative seeds today — what you start now carries this lunation's full momentum. High fortune potential.",
+    'Waxing Crescent': 'Waxing Crescent energy supports early action on new ventures. Take the first visible step on what you seeded at the New Moon. Moderate-rising fortune energy.',
+    'First Quarter': 'First Quarter Moon creates decisive action energy. Push through friction — this is a strong window for pitches, launches and proposals. Good fortune momentum.',
+    'Waxing Gibbous': 'Waxing Gibbous energy favours refinement and follow-through. Polish your offer, chase outstanding responses, keep momentum building. Above-average fortune energy.',
+    'Full Moon': 'Full Moon is peak completion and visibility energy. Receive what has been building. Acknowledge your progress. What is illuminated now needs a response. Peak fortune signal.',
+    'Waning Gibbous': "Waning Gibbous energy supports sharing, teaching and delivery. Great for client work, content creation and passing on what you've built. Integrative fortune energy.",
+    'Last Quarter': "Last Quarter favours review and release. Close loops, clear financial clutter, evaluate what is and isn't working. Lower initiation energy — better for refinement than launching.",
+    'Waning Crescent': 'Waning Crescent is a rest and preparation phase. Avoid major launches and decisions. Journal, integrate, prepare for the New Moon cycle ahead. Low initiation energy.',
+  };
+  if(l1LuckyText) l1LuckyText.textContent = (luckyTexts[moonPhaseName] || "Today's moon energy shapes your fortune signal. Calculate your chart for your personalised reading.") + ' Moon in '+moonSignToday.sign+'.';
+
+  // Show daily note level 1 if chart exists
+  updateDailyNoteLevel1();
+}
+
+// ============================================================
+// SOUL THERAPY PROMPTS — Jungian-informed moon + shadow work
+// ============================================================
+
+const SOUL_MOON_SIGN = {
+  Aries: {
+    title: 'Moon in Aries — The Shadow of Urgency',
+    body: 'Today the Moon ignites a restless fire in the emotional body. You may notice impatience rising, a hunger to act before thinking, or a flare of anger that feels bigger than the trigger. This is Aries shadow territory — the wound of the warrior who learned love was conditional on speed and strength. The prompt today is not to suppress the fire but to sit with it. Whose voice does that urgency carry? What would happen if you were allowed to be slow?',
+    prompts: [
+      'Notice the first moment of frustration today. Before reacting, pause and ask: what am I actually afraid of losing?',
+      'Aries shadow often carries a belief that stillness equals danger. Where did you learn that slowing down was unsafe?',
+      'Write for 5 minutes: "The anger I most often hide is about..." — let it be uncensored.',
+      'Jung called rage the emotion we project outward when we cannot bear its mirror. Who in your life right now is holding a quality you disown in yourself?'
+    ],
+    phase_notes: {}
+  },
+  Taurus: {
+    title: 'Moon in Taurus — The Shadow of Possession',
+    body: 'Moon in Taurus turns the emotional body toward safety, pleasure and the material world. The shadow here is subtle — a clinging to comfort that slowly becomes a cage, or a deep fear of change disguised as preference. Today you may notice a resistance to the unfamiliar, or an unease when something solid feels threatened. The Taurean soul wound asks: did you learn to control your environment because the world once felt untrustworthy?',
+    prompts: [
+      'What are you holding onto right now that you know, somewhere beneath the surface, has already completed its time with you?',
+      'Sit with one uncomfortable sensation today without reaching for relief. What does it want to tell you?',
+      'The Taurus shadow accumulates — objects, relationships, identities — as substitutes for inner security. What are you still collecting that you no longer actually need?',
+      'Write: "I am afraid that if I let go of _______, I will discover I am _______." Complete it three times without thinking.'
+    ],
+    phase_notes: {}
+  },
+  Gemini: {
+    title: 'Moon in Gemini — The Shadow of Fragmentation',
+    body: 'Moon in Gemini moves the emotional body into flux — thoughts arriving faster than feelings, a restlessness that makes it hard to land anywhere. The shadow of Gemini is the divided self: the part of you that speaks and the part that never gets spoken for. Today you may notice a tendency to intellectualise emotions rather than feel them, or a compulsive checking and scanning for stimulation. The soul work is to slow the mental weather long enough to ask: which voice is actually mine?',
+    prompts: [
+      'Notice when you talk yourself out of a feeling today. What would you have said if you had stayed in the feeling instead?',
+      'Gemini shadow often carries the wound of not being truly heard. When in your life did you learn to perform rather than express?',
+      'Write two versions of something you are facing: one from your most rational voice, one from your most honest emotional voice. Notice the gap.',
+      'Jung spoke of the persona — the face we show the world — as distinct from the soul beneath it. Which persona have you been wearing longest, and what lies under it?'
+    ],
+    phase_notes: {}
+  },
+  Cancer: {
+    title: 'Moon in Cancer — The Shadow of the Wound',
+    body: 'Moon is in her home sign, and the tides are high today — emotionally, intuitively, and in the oldest chambers of memory. Cancer moon amplifies what we carry from our earliest attachments. You may feel more than usual, and the feelings may arrive without clear cause. This is the psyche speaking in its original language: sensation, image, atmosphere. Do not dismiss it. The shadow of Cancer is the one who over-nurtures others to avoid needing anything themselves. What are you genuinely hungry for today?',
+    prompts: [
+      'Let yourself feel whatever arrives today without explaining it away. Journal: "Today my body feels like..." — stay sensory, not analytical.',
+      'Where are you giving more than you are receiving, and what belief makes that feel safer than the alternative?',
+      'Cancer shadow often carries a mother wound — a longing for unconditional belonging that was not fully met. What does the child in you most need to hear today?',
+      'Write a letter to your earliest self — not advice, just acknowledgement. What did they go through that no one named?'
+    ],
+    phase_notes: {}
+  },
+  Leo: {
+    title: 'Moon in Leo — The Shadow of Performance',
+    body: 'Today the emotional body wants to be seen — warmly, completely, without condition. Moon in Leo carries a radiance and also a wound: the fear that without the performance, there is nothing worth loving. You may notice a hunger for recognition today, or conversely a deflation when appreciation does not arrive. The Leo shadow is the performer who forgot there was a person behind the role. Today the soul work is to ask: who are you when no one is watching, and can you love that version?',
+    prompts: [
+      'Notice any moment today when you perform rather than express — when you curate yourself for an audience rather than simply being. What are you protecting?',
+      'The Leo wound often asks: "Am I loved for who I am, or for what I produce?" Which version of that question lives in you?',
+      'Write about something you do purely for the joy of it, with no audience, no outcome. How does that differ from what you do for recognition?',
+      'Jung spoke of the inner child — in Leo, this child wants to play, create and be delighted in. When did you last let that part out without a purpose?'
+    ],
+    phase_notes: {}
+  },
+  Virgo: {
+    title: 'Moon in Virgo — The Shadow of Perfectionism',
+    body: 'Today the emotional body becomes analytical — a magnifying lens turning inward. Moon in Virgo can bring clarity, discernment and a useful attention to detail, but the shadow arrives when the critic takes over entirely. You may notice a background dissatisfaction, a list of what is not yet good enough, a body that holds the tension of constant self-monitoring. The Virgo wound often asks: am I acceptable? The soul work today is to notice that the critic and the healer share the same house — one diminishes, one integrates.',
+    prompts: [
+      'Write down the running self-critical commentary you carry today. Then ask of each entry: is this true, useful, or kind? Keep only what passes all three.',
+      'Virgo shadow often carries the wound of conditional worth — I am enough if I am useful, correct, clean. When did you first learn to earn your place?',
+      'Where is the perfectionism in you actually protecting you from being seen? What would happen if the imperfect version was allowed to show up?',
+      'The body speaks Virgo fluently. What is your body asking for today that you keep overriding with your to-do list?'
+    ],
+    phase_notes: {}
+  },
+  Libra: {
+    title: 'Moon in Libra — The Shadow of Appeasement',
+    body: 'Today the emotional body seeks harmony — and the shadow in that seeking is the part of you that erases itself to maintain peace. Moon in Libra can bring a beautiful attunement to others, but the wound underneath asks: if I disagree, will I lose the connection? You may notice a difficulty today in knowing what you actually want, or a tendency to defer, smooth over, or perform equanimity when something is genuinely unequal. The soul work is to locate your own position, even when holding two truths at once.',
+    prompts: [
+      'Notice every time today you say "whatever you prefer" or soften a real preference to keep peace. What would the honest version have said?',
+      'Libra shadow often carries a wound of conditional belonging — love felt contingent on being agreeable. When did you learn that your real opinion was unsafe?',
+      'What is currently unequal in your life that you have been calling "fine"? Write what you would say if you had full permission to be direct.',
+      'Jung spoke of the shadow as what we disown. In Libra, anger and direct need are often in the shadow. What have you been too reasonable about?'
+    ],
+    phase_notes: {}
+  },
+  Scorpio: {
+    title: 'Moon in Scorpio — The Shadow of the Deep',
+    body: 'Today you may notice a dip in mood — a heaviness, an intensity, a pulling toward the lower frequencies of experience. Do not push them away. Let them have their moment. Moon in Scorpio draws the emotional body into the underworld, and that is not a malfunction — it is an invitation. The Scorpionic shadow is not the darkness itself, but the terror of being in it. What arrives in the low moods, the dark thoughts, the obsessive circling — these are messengers. Witness them without becoming them.',
+    prompts: [
+      'Sit with whatever feels heaviest today without trying to fix, reframe or escape it. What is underneath the discomfort when you stay long enough?',
+      'Scorpio shadow often carries the wound of betrayal — trust broken in a place where vulnerability was risked. Where is that wound still alive in your present-day behaviour?',
+      'Write from the perspective of the dark thought that keeps returning. Give it a voice — not to feed it, but to understand what it is guarding.',
+      "Jung's concept of the shadow says what we refuse to feel becomes fate. What have you been refusing to feel that keeps arriving through the back door?"
+    ],
+    phase_notes: {}
+  },
+  Sagittarius: {
+    title: 'Moon in Sagittarius — The Shadow of Escape',
+    body: 'Today the emotional body seeks meaning, movement, horizon. Moon in Sagittarius brings optimism and a reaching toward something larger — but the shadow arrives when the reaching becomes escape. You may notice a restlessness, a feeling that the present moment is not quite enough, a hunger for the next thing before this one has been fully digested. The Sagittarian wound asks: is it safe to arrive? The soul work today is to practice inhabiting the present tense as if it, too, were a destination.',
+    prompts: [
+      'Where in your life right now are you "in transit" — conceptually, emotionally, or physically — when what is needed is arrival?',
+      'Sagittarius shadow often carries restlessness as a defence against grief. What would you feel if you stopped moving long enough to feel it?',
+      'Write about a belief you hold about life or yourself that functions as a philosophy but may actually be a protection. What does it keep at bay?',
+      'Jung spoke of inflation — the grandiose defence against the wound of ordinariness. Where might you be overreaching to avoid the plain, quiet truth of something?'
+    ],
+    phase_notes: {}
+  },
+  Capricorn: {
+    title: 'Moon in Capricorn — The Shadow of Ambition',
+    body: 'Today you may notice a tightening — a voice that measures your worth by what you have or have not yet built. The shadow is not laziness, it is the inner critic who keeps score. The soul wound underneath asks: am I enough without the achievement? You may feel the emotional body going cold, withdrawn, functional — an ancient adaptation to a world that rewarded output and punished need. The work today is not to silence that critic but to ask what it is protecting: usually a very old grief about not being seen before you had anything to show.',
+    prompts: [
+      'Notice today when you measure your worth against your productivity. What would you say to a person you loved who applied the same metric to themselves?',
+      'Capricorn shadow often carries a wound around emotional need — needing was unsafe, weak, a burden. When did you learn to need less than you actually needed?',
+      'Write about something you have achieved that, on arrival, left you strangely empty. What were you hoping the achievement would give you that it could not?',
+      'The Saturnian archetype asks us to examine our relationship with authority — the outer father figure, and the inner one who judges. Whose voice is the inner critic using?'
+    ],
+    phase_notes: {}
+  },
+  Aquarius: {
+    title: 'Moon in Aquarius — The Shadow of Detachment',
+    body: 'Today the emotional body retreats to the mind — a cool, observational distance that can look like wisdom but sometimes functions as protection. Moon in Aquarius is the watcher, the analyst of feeling rather than the feeler. The shadow here is the one who understood others perfectly but learned not to need them, who became the helper to avoid being the one who needs help. You may notice a feeling of being slightly outside your own life today, observant but not quite in. The soul work is to come back into the body, into the specific particular mess of belonging.',
+    prompts: [
+      'Notice when you observe your emotions today rather than inhabiting them. What made the distance feel safer than the contact?',
+      'Aquarius shadow often carries a wound of not belonging — the outsider who turned isolation into identity. Where does that story still run?',
+      'Write about someone you love in a way that allows yourself to be undone by them — not analysed or understood, but felt. What is the difference?',
+      "Jung's concept of individuation asks us to integrate — not to stay in the collective or flee from it, but to find our particular note within it. What is yours?"
+    ],
+    phase_notes: {}
+  },
+  Pisces: {
+    title: 'Moon in Pisces — The Shadow of Dissolution',
+    body: 'Today the emotional body is permeable — boundaries between self and other, between feeling and imagination, may feel unusually thin. Moon in Pisces can bring profound compassion, creative flow and access to the non-rational — and the shadow arrives when dissolution becomes escape, when the infinite is used to avoid the finite. You may notice today a tendency to feel each others everything, or a blurring of your own centre. The soul work is not to build a wall but to locate the thread — the particular, irreducible you — even in the midst of oceanic feeling.',
+    prompts: [
+      'Whose feelings are you carrying today that are not yours? Practice returning them — not coldly, but consciously.',
+      'Pisces shadow often carries the wound of formlessness — a sense of not quite knowing where you end and others begin. When did you first lose the thread of yourself?',
+      'Sit for five minutes in silence with one emotion, without trying to understand, fix or dissolve it. What does it feel like in the body?',
+      "Jung's ocean of the unconscious is Piscean territory — vast, generative, and disorienting without a vessel. What is your vessel today? What structure holds you?"
+    ],
+    phase_notes: {}
+  }
+};
+
+const SOUL_PHASE = {
+  'New Moon': "The New Moon is a threshold — the ego's old story has just ended and the new one has not yet begun. This is the fertile void, and it can feel like emptiness or like freedom depending on your relationship to the unknown. The soul work of the New Moon is intention without grasping: to plant a seed in the dark with open hands, trusting the unseen process beneath the soil. What are you willing to begin that you cannot yet see the end of?",
+  'Waxing Crescent': 'The first light after the new beginning — and the first test. The Waxing Crescent asks you to take one visible action toward what you seeded in the dark, even when certainty has not yet arrived. The shadow here is the impulse to wait for perfect conditions. The soul work is to act from intention rather than proof, and to notice what the first small step reveals about your actual commitment.',
+  'First Quarter': 'The First Quarter Moon is the crisis of the cycle — the first real friction between the intention and the world. What you started meets resistance, and that resistance is not a sign you were wrong. It is the necessary test of whether the intention has genuine roots. The soul work today is to identify what you are avoiding and move toward it with the same energy you brought to the beginning.',
+  'Waxing Gibbous': 'The Waxing Gibbous holds the tension of almost — not yet arrived, but close enough to doubt. This is where perfectionism and impatience most often derail the cycle. The soul work is refinement without self-abandonment: to adjust what genuinely needs adjusting without erasing what was already real. What needs one more honest look before you consider it complete?',
+  'Full Moon': "Full Moon is the cycle's completion — the moment the seed becomes visible. What you cannot see in this light is a shadow of equal size. Illumination always casts one. The soul work of the Full Moon is to receive what has come without immediately reaching for the next thing, and to look honestly at what the light is also revealing that you would prefer to keep in the dark.",
+  'Waning Gibbous': 'The waning moon asks you to release what the waxing cycle built. Something that once served you is ready to be composted. This is not failure — this is the intelligent pruning that makes space for the next becoming. The soul work is to distinguish between what you are releasing because it is complete and what you are releasing because you are afraid of it.',
+  'Last Quarter': 'The Last Quarter is the second crisis — this time, not of friction but of surrender. What needs to be let go that you are still negotiating with? The shadow here is the protracted ending — dragging something past its natural completion because the void of release feels too much like loss. The soul work is to practice a clean ending: to name what was, honour it, and leave it at the threshold.',
+  'Waning Crescent': 'The Waning Crescent is the sacred rest before the new — the dark before the new dark. This phase asks nothing of you except presence. The soul work is to resist the impulse to fill the quiet, to tolerate the not-yet-knowing, to be with what is composting rather than already planning what to plant next. What does the quietest part of you know that the busy part keeps talking over?'
+};
+
+function renderSoulTherapy(){
+  const now = new Date();
+  const jdNow = calcJD(now.getUTCFullYear(), now.getUTCMonth()+1, now.getUTCDate(), 12);
+  const moonLon = calcMoon((jdNow - 2451545)/36525);
+  const moonSign = lonToSign(moonLon);
+  const moonAge = ((jdNow - 2451550.1) % 29.530588 + 29.530588) % 29.530588;
+
+  let phaseName;
+  if(moonAge < 1.85) phaseName='New Moon';
+  else if(moonAge < 7.38) phaseName='Waxing Crescent';
+  else if(moonAge < 9.22) phaseName='First Quarter';
+  else if(moonAge < 14.77) phaseName='Waxing Gibbous';
+  else if(moonAge < 16.61) phaseName='Full Moon';
+  else if(moonAge < 22.15) phaseName='Waning Gibbous';
+  else if(moonAge < 23.99) phaseName='Last Quarter';
+  else phaseName='Waning Crescent';
+
+  const signData = SOUL_MOON_SIGN[moonSign.sign] || SOUL_MOON_SIGN['Scorpio'];
+  const phaseBody = SOUL_PHASE[phaseName] || SOUL_PHASE['Waning Gibbous'];
+
+  // Update heading
+  var heading = document.getElementById('soul-therapy-heading');
+  if(heading) heading.textContent = 'Soul Therapy Prompts · Moon in '+moonSign.sign;
+
+  // Update phase label
+  var phaseLabel = document.getElementById('soul-phase-label');
+  if(phaseLabel) phaseLabel.textContent = phaseName+' · '+moonSign.sign+' '+moonSign.deg+'°';
+
+  // Update moon title + body
+  var moonTitle = document.getElementById('soul-moon-title');
+  if(moonTitle) moonTitle.textContent = signData.title;
+  var moonBody = document.getElementById('soul-moon-body');
+  if(moonBody) moonBody.textContent = signData.body;
+
+  // Update phase name + body
+  var soulPhaseName = document.getElementById('soul-phase-name');
+  if(soulPhaseName) soulPhaseName.textContent = phaseName;
+  var soulPhaseBody = document.getElementById('soul-phase-body');
+  if(soulPhaseBody) soulPhaseBody.textContent = phaseBody;
+
+  // Render prompts
+  var promptsList = document.getElementById('soul-prompts-list');
+  if(promptsList && signData.prompts){
+    promptsList.innerHTML = signData.prompts.map(function(p, i){
+      return '<div class="al" style="padding:10px 0"><div class="adot"></div><div style="font-size:12px;color:var(--text2);line-height:1.7;font-style:italic">'+(i+1)+'. '+p+'</div></div>';
+    }).join('');
+  }
+}
+
+function updateDailyNoteLevel1(){
+  const noChart = document.getElementById('daily-note-no-chart');
+  const level1 = document.getElementById('daily-note-level1');
+  if(!S.chart){
+    if(noChart) noChart.style.display='block';
+    if(level1) level1.style.display='none';
+    return;
+  }
+  if(noChart) noChart.style.display='none';
+  if(level1) level1.style.display='block';
+
+  // Generate level 1 personalised insight from chart
+  const sun = lonToSign(S.chart.planets.sun.lon);
+  const moon = lonToSign(S.chart.planets.moon.lon);
+  const asc = lonToSign(S.chart.ASC);
+
+  const title = document.getElementById('l1-daily-title');
+  const text = document.getElementById('l1-daily-text');
+  if(title) title.textContent = sun.sign+' Sun · '+moon.sign+' Moon · '+asc.sign+' Rising \u2014 Today\'s personal sky';
+
+  const sunTexts = {
+    'Aries':'Your Aries Sun is energised by the current sky. Leadership, initiative and bold action are your natural territory — today amplifies this.',
+    'Taurus':"Your Taurus Sun seeks stability. Today's sky asks you to trust slow, deliberate movement over impulsive leaps.",
+    'Gemini':'Your Gemini Sun thrives on connection and information. Today is good for conversations, ideas and pivots.',
+    'Cancer':"Your Cancer Sun is highly sensitive to the Moon's current placement. Today's sky activates your emotional intelligence.",
+    'Leo':"Your Leo Sun is here to be seen. Today's sky supports visibility, creative expression and generous leadership.",
+    'Virgo':'Your Virgo Sun works best through precision. Today rewards detail-oriented action over grand gestures.',
+    'Libra':'Your Libra Sun seeks harmony and partnership. Today is well-suited to collaborative decisions and relationship navigation.',
+    'Scorpio':'Your Scorpio Sun moves through depth. Today supports transformational work, research and anything that requires sustained focus.',
+    'Sagittarius':"Your Sagittarius Sun is fuelled by meaning and expansion. Today's sky supports learning, teaching and long-range vision.",
+    'Capricorn':'Your Capricorn Sun builds for the long term. Today rewards strategic discipline and structured output.',
+    'Aquarius':'Your Aquarius Sun operates through innovation and collective thinking. Today supports systemic change and new-paradigm ideas.',
+    'Pisces':'Your Pisces Sun works through intuition and synthesis. Today rewards creative and spiritual depth over linear logic.',
+  };
+
+  if(text) text.textContent = (sunTexts[sun.sign] || ('The current sky activates your '+sun.sign+' Sun in a personal way.'))+' Your '+moon.sign+' Moon filters how you receive these energies emotionally. Go deeper with a Sovereign reading.';
+}
+</script>
+</body>
+</html>
